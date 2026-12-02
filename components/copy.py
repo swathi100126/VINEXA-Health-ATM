@@ -554,15 +554,82 @@ TRIAGE: dict[str, str] = {
     "screen6_back": "Back to safety triage",
 }
 
+# Shown in English at the bottom of Screen 06.
+EXECUTION_KEY_CAPABILITIES = (
+    "Guides the patient through finger-prick POC cartridge insertion and vitals "
+    "capture while validating units, timestamps, device IDs, and reference ranges "
+    "for Hb, Lipid Profile, HbA1c, RBS, BP, SpO2, and Temperature."
+)
+
+# Screen 06 stays in English. The numbers are labelled samples, not device output.
+EXECUTION: dict[str, str] = {
+    "exec_kicker": "AI HEALTHCARE INTELLIGENCE",
+    "exec_clinic": "ANY TIME CLINIC • HEALTH ATM",
+    "exec_step_label": "STEP 6 OF 8: TEST EXECUTION & VALIDATION",
+    "exec_session": "SESSION ID: ATC-2026-1042",
+    "exec_site": "OXYGEN HOMES, HYDERABAD",
+    "exec_help": "Operator Support",
+    "exec_left_kicker": "GUIDED DEVICE INSTRUCTIONS",
+    "exec_left_title": "TEST EXECUTION IN PROGRESS",
+    "exec_left_intro": "Follow the on-screen steps for connected instruments.",
+    "exec_step_1_title": "1. Blood Pressure Cuff",
+    "exec_step_1_body": "Place cuff 2cm above elbow crease, rest arm flat, press START on kiosk armrest.",
+    "exec_step_2_title": "2. Pulse Oximeter",
+    "exec_step_2_body": "Insert index finger into the illuminated sensor clip, hold still for 10 seconds.",
+    "exec_step_3_title": "3. Infrared Thermometer",
+    "exec_step_3_body": "Face the optical forehead sensor at eye level, hold still for beep.",
+    "exec_step_4_title": "4. Visual / Rash Reference Confirmation",
+    "exec_step_4_body": "Camera check verified. Preprocessing clinical photo with sensor data.",
+    "exec_reading_complete": "Reading Complete",
+    "exec_reading_pending": "Pending",
+    "exec_sample_button": "Use demonstration sample",
+    "exec_pose_1": "Rest arm naturally",
+    "exec_pose_2": "Breathe normally",
+    "exec_pose_3": "Do not speak",
+    "exec_right_kicker": "LIVE VALIDATED MEASUREMENT CARDS",
+    "exec_right_title": "DEVICE READINGS & AUTOMATED CLINICAL VALIDATION",
+    "exec_right_intro": "Measurements captured directly from calibrated Health ATM hardware.",
+    "exec_demo_chip": "DEMO VALUE",
+    "exec_not_patient": "Demonstration sample. Not a patient measurement.",
+    "exec_pending_body": "No sample is loaded. This reading is not validated.",
+    "exec_validated": "VALIDATED",
+    "exec_direct": "Direct Device Output — demonstration label",
+    "exec_time": "Timestamp: no device time was received.",
+    "exec_card_1_title": "BLOOD PRESSURE (NIBP)",
+    "exec_card_1_stable": "Reading stable — demonstration label",
+    "exec_card_1_range": "Range check: Normal — demonstration label",
+    "exec_card_1_cal": "Calibration current — demonstration label",
+    "exec_card_2_title": "OXYGEN SATURATION (SpO₂)",
+    "exec_card_2_signal": "Signal quality 100% — demonstration label",
+    "exec_card_2_range": "Range check: Normal — demonstration label",
+    "exec_card_2_wave": "Continuous wave verified — demonstration label",
+    "exec_card_3_title": "BODY TEMPERATURE",
+    "exec_card_3_accuracy": "Accuracy verified — demonstration label",
+    "exec_card_3_range": "Range check: Normal — demonstration label",
+    "exec_card_3_ambient": "Ambient calibration adjusted — demonstration label",
+    "exec_banner_title": "ALL PRIORITY VITALS VALIDATED SUCCESSFULLY",
+    "exec_banner_body": "Data provenance verified. No missing or out-of-range anomalies detected. Preparing clinical summary.",
+    "exec_banner_demo": "DEMONSTRATION VALIDATION — not a clinical result.",
+    "exec_banner_wait": "Demonstration sample is not complete. Pending readings are not validated.",
+    "exec_cancel": "Cancel Session",
+    "exec_repeat": "Repeat Test",
+    "exec_notice": "These readings are demonstration samples. No ATC instrument is connected.",
+    "exec_proceed": "VALIDATE & PROCEED TO SUMMARY",
+    "screen7_title": "Screen 07 is not built yet",
+    "screen7_body": "The clinical summary waits for your approval. No instrument was read, and the sample values stay labelled as a demonstration.",
+    "screen7_back": "Back to test execution",
+}
+
 
 def get_copy(language: str) -> dict[str, str | list[str]]:
-    """Return the sentences for the selected language, plus English Screens 03, 04, and 05."""
+    """Return the sentences for the selected language, plus English Screens 03 through 06."""
     code = language if language in TEXT else "en"
     data: dict[str, str | list[str]] = dict(TEXT[code])
     data.update(CONSENT[code])
     data.update(INTAKE)
     data.update(CAMERA)
     data.update(TRIAGE)
+    data.update(EXECUTION)
     data["help_lines"] = HELP[code]
     data["emergency_lines"] = EMERGENCY[code]
     return data

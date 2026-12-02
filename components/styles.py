@@ -1109,6 +1109,320 @@ def inject_styles(font_step: int, language: str) -> None:
         .vx-keycaps {{
             overflow-wrap: break-word;
         }}
+        .st-key-execution_header {{
+            background: #10233F;
+            border-radius: 14px;
+            padding: 0.75rem 0.9rem 0.45rem;
+            margin-bottom: 0.8rem;
+        }}
+        .st-key-execution_header .vx-name,
+        .st-key-execution_header .vx-tag,
+        .st-key-execution_header .vx-exec-meta,
+        .st-key-execution_header .vx-exec-step {{
+            color: #ffffff;
+        }}
+        .st-key-execution_header .vx-tag {{
+            color: #C5D4E4;
+        }}
+        .st-key-execution_header img {{
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 4px;
+        }}
+        .vx-exec-meta {{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 0.25rem 0.7rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: right;
+        }}
+        .vx-exec-step-label {{
+            width: 100%;
+            color: #7EE7F0;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+        }}
+        .vx-exec-lang {{
+            border: 1px solid #8AA4B8;
+            border-radius: 999px;
+            padding: 0.12rem 0.5rem;
+        }}
+        .st-key-execution_help button {{
+            background: transparent !important;
+            color: #ffffff !important;
+            border: 1px solid #8AA4B8 !important;
+            border-radius: 999px !important;
+            font-weight: 700;
+        }}
+        .vx-exec-steps {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.2rem;
+            list-style: none;
+            margin: 0.55rem 0 0.15rem;
+            padding: 0.45rem 0 0.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }}
+        .vx-exec-step {{
+            display: flex;
+            align-items: center;
+            gap: 0.28rem;
+            color: #9BB0C4;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }}
+        .vx-exec-step span {{
+            width: 1.15rem;
+            height: 1.15rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #8AA4B8;
+            font-size: 0.66rem;
+        }}
+        .vx-exec-step.is-done {{
+            color: #8EE0C0;
+        }}
+        .vx-exec-step.is-done span {{
+            background: #12B981;
+            border-color: #12B981;
+            color: #ffffff;
+        }}
+        .vx-exec-step.is-current {{
+            color: #7EE7F0;
+            border-bottom: 2px solid #1ECAD3;
+        }}
+        .vx-exec-step.is-current span {{
+            border-color: #1ECAD3;
+            color: #7EE7F0;
+        }}
+        .vx-exec-step:not(:last-child)::after {{
+            content: "→";
+            margin-left: 0.28rem;
+            color: #8AA4B8;
+        }}
+        .vx-exec-kicker {{
+            color: #5E7388;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            margin: 0;
+        }}
+        .vx-exec-title {{
+            color: #10233F;
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin: 0.15rem 0 0.25rem;
+        }}
+        .vx-exec-intro {{
+            color: #5E7388;
+            font-size: 0.82rem;
+            margin: 0 0 0.55rem;
+        }}
+        .vx-exec-guide {{
+            display: flex;
+            gap: 0.6rem;
+            border: 1px solid #D5E6F2;
+            border-radius: 12px;
+            padding: 0.55rem 0.7rem;
+            margin-bottom: 0.45rem;
+            background: #ffffff;
+        }}
+        .vx-exec-guide.is-done {{
+            background: #F3FBF7;
+        }}
+        .vx-exec-guide.is-active {{
+            border: 2px solid #1ECAD3;
+            background: #F3FBFD;
+        }}
+        .vx-exec-guide h3 {{
+            color: #10233F;
+            font-size: 0.86rem;
+            font-weight: 800;
+            margin: 0 0 0.15rem;
+        }}
+        .vx-exec-guide h3 b {{
+            color: #0E7A45;
+            font-size: 0.72rem;
+        }}
+        .vx-exec-guide h3 b.is-wait {{
+            color: #8A5A12;
+        }}
+        .vx-exec-guide p {{
+            color: #1A3148;
+            font-size: 0.8rem;
+            margin: 0;
+        }}
+        .vx-exec-num {{
+            flex: 0 0 auto;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 999px;
+            background: #E7F6FB;
+            color: #145A94;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.78rem;
+        }}
+        .vx-exec-guide.is-done .vx-exec-num {{
+            background: #12B981;
+            color: #ffffff;
+        }}
+        .vx-exec-poses {{
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 0.4rem;
+        }}
+        .vx-exec-poses figure {{
+            flex: 1;
+            margin: 0;
+            text-align: center;
+            background: #F4FBFD;
+            border-radius: 12px;
+            padding: 0.45rem 0.3rem;
+        }}
+        .vx-exec-poses svg {{
+            width: 28px;
+            height: 28px;
+        }}
+        .vx-exec-poses figcaption {{
+            color: #10233F;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }}
+        .vx-exec-read {{
+            border: 1px solid #D5E6F2;
+            border-radius: 14px;
+            padding: 0.7rem 0.8rem;
+            margin-bottom: 0.55rem;
+            background: #ffffff;
+        }}
+        .vx-exec-read.is-pending {{
+            background: #FFF8EC;
+        }}
+        .vx-exec-read h3 {{
+            color: #10233F;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            margin: 0 0 0.25rem;
+        }}
+        .vx-exec-device,
+        .vx-exec-read p,
+        .vx-exec-read li {{
+            color: #1A3148;
+            font-size: 0.78rem;
+            margin: 0.12rem 0;
+        }}
+        .vx-exec-value strong {{
+            color: #10233F;
+            font-size: 1.45rem;
+            font-weight: 800;
+        }}
+        .vx-exec-value span {{
+            color: #145A94;
+            font-weight: 800;
+        }}
+        .vx-exec-demo {{
+            display: inline-block;
+            background: #FFF4D6;
+            color: #8A5A12;
+            border-radius: 999px;
+            padding: 0.12rem 0.5rem;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            margin-right: 0.35rem;
+        }}
+        .vx-exec-ok {{
+            display: inline-block;
+            background: #E5F8EF;
+            color: #0E7A45;
+            border-radius: 999px;
+            padding: 0.12rem 0.5rem;
+            font-size: 0.68rem;
+            font-weight: 800;
+        }}
+        .vx-exec-honest {{
+            color: #8A5A12 !important;
+            font-weight: 700;
+        }}
+        .vx-exec-read ul {{
+            margin: 0.35rem 0 0;
+            padding-left: 1rem;
+        }}
+        .vx-exec-banner {{
+            display: flex;
+            gap: 0.6rem;
+            background: #E8F8EF;
+            border: 1px solid #B7E4C7;
+            border-radius: 12px;
+            padding: 0.7rem 0.8rem;
+            margin-top: 0.2rem;
+        }}
+        .vx-exec-banner span {{
+            color: #0E7A45;
+            font-weight: 800;
+        }}
+        .vx-exec-banner h3 {{
+            color: #0E7A45;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin: 0 0 0.2rem;
+        }}
+        .vx-exec-banner p,
+        .vx-exec-banner b {{
+            color: #1A3148;
+            font-size: 0.78rem;
+            margin: 0;
+        }}
+        .vx-exec-banner b {{
+            display: inline-block;
+            margin-top: 0.3rem;
+            color: #8A5A12;
+        }}
+        .vx-exec-banner.is-wait {{
+            background: #FFF8EC;
+            border-color: #F3D7A1;
+        }}
+        .vx-exec-notice {{
+            color: #8A5A12;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 0;
+        }}
+        .st-key-execution_proceed button:not(:disabled) {{
+            background: linear-gradient(90deg, #1B7FE0 0%, #1ECAD3 100%) !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 12px !important;
+            min-height: 48px;
+            font-weight: 800;
+        }}
+        .st-key-execution_proceed button:disabled {{
+            background: #E6EEF5 !important;
+            color: #8AA0B4 !important;
+            border-radius: 12px !important;
+            min-height: 48px;
+            font-weight: 800;
+        }}
+        .st-key-execution_cancel button,
+        .st-key-execution_repeat button,
+        .st-key-execution_sample button {{
+            background: #ffffff !important;
+            color: #10233F !important;
+            border: 1.5px solid #8AA4B8 !important;
+            border-radius: 12px !important;
+            min-height: 46px;
+            font-weight: 700;
+        }}
         </style>
         """
     )

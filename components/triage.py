@@ -16,7 +16,7 @@ from components.header import open_operator_help
 from components.state import (
     request_session_cancel,
     show_intake,
-    show_screen_six_placeholder,
+    show_execution,
     show_triage,
 )
 
@@ -226,7 +226,7 @@ def _render_bottom(copy: dict[str, str | list[str]]) -> None:
         )
     with start:
         if st.button(str(copy["triage_start"]), key="triage_start", width="stretch", type="primary"):
-            show_screen_six_placeholder()
+            show_execution()
             st.rerun()
         st.html(f"<p class='vx-triage-estimate'>{_esc(copy['triage_estimate'])}</p>")
 

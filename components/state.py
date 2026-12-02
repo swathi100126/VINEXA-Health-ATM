@@ -37,6 +37,7 @@ DEFAULTS = {
     "rash_retake_requested": False,
     "camera_started_at": 0.0,
     "session_cancel_requested": False,
+    "execution_slots": None,
 }
 
 
@@ -49,6 +50,7 @@ def init_state() -> None:
         clear_camera_fields()
         clear_intake_fields()
         clear_consent_fields()
+        clear_execution_fields()
         st.session_state.session_cancel_requested = False
     if st.session_state.get("intake_clear_requested"):
         clear_intake_fields()
@@ -129,10 +131,62 @@ def show_triage() -> None:
 
 
 def show_screen_six_placeholder() -> None:
-    """Temporary stop after Start Guided Tests. Screen 06 is not built."""
-    st.session_state.view = "screen_06_placeholder"
+    """Old temporary stop. Start Guided Tests now opens Screen 06."""
+    show_execution()
+
+
+def show_execution() -> None:
+    """Open Screen 06. The first visit loads labelled sample readings."""
+    st.session_state.view = "execution"
     st.session_state.camera_enabled = False
     st.session_state.mic_enabled = False
+    if st.session_state.get("execution_slots") is None:
+        fill_demo_execution()
+
+
+def show_screen_seven_placeholder() -> None:
+    """Temporary stop after a complete demonstration. Screen 07 is not built."""
+    st.session_state.view = "screen_07_placeholder"
+    st.session_state.camera_enabled = False
+    st.session_state.mic_enabled = False
+
+
+def fill_demo_execution() -> None:
+    """Load the three page-6 samples. They are not device readings."""
+    st.session_state.execution_slots = _demo_slots()
+
+
+def repeat_execution() -> None:
+    """Clear the samples so each slot is Pending and not validated."""
+    st.session_state.execution_slots = _pending_slots()
+
+
+def apply_next_demo_sample() -> None:
+    """Fill the first Pending slot with its labelled sample."""
+    slots = dict(st.session_state.get("execution_slots") or _pending_slots())
+    samples = _demo_slots()
+    for key in ("bp", "spo2", "temp"):
+        slot = slots.get(key) or {}
+        if slot.get("status") != "demo":
+            slots[key] = samples[key]
+            break
+    st.session_state.execution_slots = slots
+
+
+def execution_ready() -> bool:
+    """True only when blood pressure, oxygen, and temperature samples are filled."""
+    slots = st.session_state.get("execution_slots") or {}
+    for key in ("bp", "spo2", "temp"):
+        slot = slots.get(key) or {}
+        if slot.get("status") != "demo":
+            return False
+        if not str(slot.get("value") or "").strip():
+            return False
+        if not str(slot.get("unit") or "").strip():
+            return False
+        if not str(slot.get("device_id") or "").strip():
+            return False
+    return True
 
 
 def request_session_cancel() -> None:
@@ -166,6 +220,43 @@ def clear_consent_fields() -> None:
     st.session_state.photo_authorized_saved = False
     st.session_state.consent_ack = False
     st.session_state.photo_authorized = False
+
+
+def clear_execution_fields() -> None:
+    """Drop the demonstration vitals. The next Screen 06 visit can load them again."""
+    st.session_state.execution_slots = None
+
+
+def _pending_slots() -> dict[str, dict[str, str]]:
+    blank = {"value": "", "unit": "", "detail": "", "device_id": "", "status": "pending"}
+    return {"bp": dict(blank), "spo2": dict(blank), "temp": dict(blank)}
+
+
+def _demo_slots() -> dict[str, dict[str, str]]:
+    """Fixed page-6 samples. Value and unit are stored apart."""
+    return {
+        "bp": {
+            "value": "120 / 80",
+            "unit": "mmHg",
+            "detail": "Pulse: 72 bpm",
+            "device_id": "ATC-BP-201 • Omron Professional",
+            "status": "demo",
+        },
+        "spo2": {
+            "value": "98",
+            "unit": "%",
+            "detail": "Pulse: 73 bpm • Perf: 4.2%",
+            "device_id": "ATC-SPO2-302 • Nellcor Optical Sensor",
+            "status": "demo",
+        },
+        "temp": {
+            "value": "98.4",
+            "unit": "°F",
+            "detail": "36.9°C • Forehead Scan",
+            "device_id": "ATC-IR-505 • Heitronics Precision IR",
+            "status": "demo",
+        },
+    }
 
 
 def clear_intake_fields() -> None:
