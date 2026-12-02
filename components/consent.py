@@ -11,7 +11,7 @@ import html
 import streamlit as st
 
 from components.copy import KEY_CAPABILITIES
-from components.state import show_consent, show_screen_three_placeholder, show_welcome
+from components.state import show_consent, show_intake, show_welcome
 
 _STEPS = (
     "Language & Welcome",
@@ -45,31 +45,40 @@ def render_consent(copy: dict[str, str | list[str]]) -> None:
         "</section>"
     )
     st.html(f"<h3 class='vx-consent-auth'>{_esc(copy['consent_auth_heading'])}</h3>")
-    required_col, photo_col = st.columns(2, vertical_alignment="top")
-    with required_col:
-        st.checkbox(str(copy["consent_required_label"]), key="consent_ack")
-    with photo_col:
-        st.checkbox(str(copy["consent_photo_label"]), key="photo_authorized")
+    _restore_consent_widgets()
+    # One form, so Chrome sends the checkbox and Continue together.
+    with st.form("consent_form", border=False, clear_on_submit=False):
+        required_col, photo_col = st.columns(2, vertical_alignment="top")
+        with required_col:
+            st.checkbox(str(copy["consent_required_label"]), key="consent_ack")
+        with photo_col:
+            st.checkbox(str(copy["consent_photo_label"]), key="photo_authorized")
+        st.session_state.camera_enabled = False
+        _render_status(copy)
+        st.html(f"<p class='vx-consent-notice'>{_esc(copy['consent_notice'])}</p>")
+        back_col, continue_col = st.columns([1, 1], vertical_alignment="center")
+        with back_col:
+            go_back = st.form_submit_button(
+                str(copy["consent_back"]),
+                key="consent_back",
+                width="content",
+            )
+        with continue_col:
+            go_next = st.form_submit_button(
+                f"{copy['consent_continue']}  →",
+                key="consent_continue",
+                width="stretch",
+                type="primary",
+            )
+    st.session_state.consent_ack_saved = bool(st.session_state.consent_ack)
+    st.session_state.photo_authorized_saved = bool(st.session_state.photo_authorized)
     st.session_state.camera_enabled = False
-    _render_status(copy)
-    st.html(f"<p class='vx-consent-notice'>{_esc(copy['consent_notice'])}</p>")
-
-    back_col, continue_col = st.columns([1, 1], vertical_alignment="center")
-    with back_col:
-        if st.button(str(copy["consent_back"]), key="consent_back", width="content"):
-            show_welcome()
-            st.rerun()
-    with continue_col:
-        agreed = bool(st.session_state.consent_ack)
-        if st.button(
-            f"{copy['consent_continue']}  →",
-            key="consent_continue",
-            width="stretch",
-            type="primary",
-            disabled=not agreed,
-        ) and agreed:
-            show_screen_three_placeholder()
-            st.rerun()
+    if go_back:
+        show_welcome()
+        st.rerun()
+    if go_next and bool(st.session_state.consent_ack):
+        show_intake()
+        st.rerun()
 
 
 def render_screen_three_placeholder(copy: dict[str, str | list[str]]) -> None:
@@ -89,6 +98,14 @@ def render_screen_three_placeholder(copy: dict[str, str | list[str]]) -> None:
 def render_key_capabilities() -> None:
     """English capability line from the design page, at the bottom of the border."""
     st.html(f"<p class='vx-keycaps'>{_esc(KEY_CAPABILITIES)}</p>")
+
+
+def _restore_consent_widgets() -> None:
+    """Put the saved choices back if the page was left and the boxes were dropped."""
+    if "consent_ack" not in st.session_state:
+        st.session_state.consent_ack = bool(st.session_state.consent_ack_saved)
+    if "photo_authorized" not in st.session_state:
+        st.session_state.photo_authorized = bool(st.session_state.photo_authorized_saved)
 
 
 def _render_steps() -> None:

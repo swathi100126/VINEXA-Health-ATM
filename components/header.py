@@ -11,6 +11,33 @@ from components.state import change_font, toggle_audio
 LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "logo_mark.png"
 
 
+def render_spec_heading(
+    kicker: str,
+    title: str,
+    badge: str,
+    name: str,
+) -> None:
+    """English specification title above the kiosk border."""
+    left, right = st.columns([1.4, 1], vertical_alignment="center")
+    with left:
+        st.html(
+            f"<div class='vx-spec-kicker'>{_esc(kicker)}</div>"
+            f"<h2 class='vx-spec-title'>{_esc(title)}</h2>"
+        )
+    with right:
+        st.html(
+            "<div class='vx-spec-right'>"
+            f"<span class='vx-spec-badge'>{_esc(badge)}</span>"
+            f"<div class='vx-spec-name'>{_esc(name)}</div>"
+            "</div>"
+        )
+
+
+def render_spec_divider() -> None:
+    """Navy line under the specification title."""
+    st.html("<div class='vx-spec-line' role='separator'></div>")
+
+
 def render_header(copy: dict[str, str | list[str]]) -> None:
     """Draw the kiosk header. Buttons save their choice, then the page redraws."""
     audio_on = bool(st.session_state.audio_on)
@@ -61,10 +88,10 @@ def render_header(copy: dict[str, str | list[str]]) -> None:
                     f":material/support_agent: {copy['operator_help']}",
                     key="operator_help",
                 ):
-                    _open_operator_help(copy)
+                    open_operator_help(copy)
 
 
-def _open_operator_help(copy: dict[str, str | list[str]]) -> None:
+def open_operator_help(copy: dict[str, str | list[str]]) -> None:
     """Open the staff help box. The Groq check happens only here."""
     from backend.groq_client import groq_key_status
 

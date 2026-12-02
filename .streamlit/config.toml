@@ -16,5 +16,8 @@ paddingBottom = "0.4rem"
 [client]
 toolbarMode = "minimal"
 
+[server]
+fileWatcherType = "none"
+
 [browser]
 gatherUsageStats = false

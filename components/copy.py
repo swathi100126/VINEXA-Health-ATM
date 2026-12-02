@@ -390,12 +390,179 @@ KEY_CAPABILITIES = (
     "authorization for clinical rash photography prior to enabling the kiosk camera."
 )
 
+# Sample sentence for Screen 03. Speech recognition is not connected.
+DEMO_TRANSCRIPT = (
+    "I have had a mild fever and a dry, burning cough since yesterday morning. "
+    "Also experiencing generalized body aches. No difficulty breathing. "
+    "Took Paracetamol 650mg once. No known allergies."
+)
+
+# Shown in English at the bottom of Screen 03.
+INTAKE_KEY_CAPABILITIES = (
+    "Provides voice capture with visible active/standby recording state, "
+    "editable live transcript confirmation, and structured symptom extraction "
+    "where Confirmed, Unknown, and Denied states remain strictly separated "
+    "without silent guessing."
+)
+
+# Screen 03 stays in English so the sample medical sentence is not translated.
+INTAKE: dict[str, str] = {
+    "intake_title": "VOICE SYMPTOM INTAKE",
+    "intake_intro": "Speak clearly into the microphone. Tell us how you are feeling, where it hurts, and when it started.",
+    "intake_standby_badge": "MICROPHONE STANDBY",
+    "intake_active_badge": "MICROPHONE ACTIVE • LISTENING...",
+    "intake_demo_note": "Demonstration only. Speech recognition is not connected, and the microphone stays off.",
+    "intake_standby_status": "Press Start recording to see the listening state. No audio is captured.",
+    "intake_active_status": "Recording state is on for this demonstration. The kiosk microphone is not on.",
+    "intake_start": "Start recording",
+    "intake_stop": "Stop recording",
+    "intake_quote_empty": "No words captured yet.",
+    "intake_transcript_label": "LIVE TRANSCRIPT (CONFIRM OR EDIT TEXT)",
+    "intake_demo_caption": "Demonstration transcript. This is sample text, not your voice.",
+    "intake_edit": "Edit text",
+    "intake_edit_hint": "The box is your words. Change only what you want to correct. Confirm again after a change.",
+    "intake_confirm": "Confirm transcript",
+    "intake_confirmed_status": "Transcript confirmed. The original demonstration sentence is unchanged.",
+    "intake_unconfirmed_status": "Not confirmed yet. Review the words, then confirm.",
+    "intake_edited_note": "Edited. The original demonstration transcript is unchanged.",
+    "intake_summary_title": "EXTRACTED SYMPTOM SUMMARY",
+    "intake_summary_intro": "Demonstration labels for the sample sentence. Confirmed, Unknown, and Denied stay separate.",
+    "intake_summary_wait": "Labels appear after the demonstration transcript is loaded. Nothing is marked before that.",
+    "intake_summary_edited": "These pills still describe the original demonstration sentence only. They do not follow edits.",
+    "intake_add_label": "Add a note in your own words. It stays as your note and is not turned into symptoms.",
+    "intake_add_button": "Add missing information +",
+    "intake_added_title": "Added by the patient",
+    "intake_back": "Back to Consent",
+    "intake_cancel": "Cancel session",
+    "intake_emergency": "Emergency? If experiencing chest pain, severe breathlessness, or sudden weakness, press Emergency Assistance or call 108.",
+    "intake_proceed": "Proceed to camera assessment",
+    "screen4_title": "Screen 04 is not built yet",
+    "screen4_body": "Camera assessment waits for your approval. The demonstration transcript from Screen 03 is still saved for this visit.",
+    "screen4_back": "Back to voice intake",
+    "state_confirmed": "Confirmed",
+    "state_unknown": "Unknown",
+    "state_denied": "Denied",
+}
+
+# Shown in English at the bottom of Screen 04.
+CAMERA_KEY_CAPABILITIES = (
+    "Activates the kiosk camera only during this step with guided framing "
+    "brackets, real-time lighting/focus quality validation, retake/confirm "
+    "controls (no image stored before confirmation), and automatic session "
+    "wipe on exit."
+)
+
+# Screen 04 stays in English so the camera instructions match the design page.
+CAMERA: dict[str, str] = {
+    "camera_kicker": "AI HEALTHCARE INTELLIGENCE",
+    "camera_clinic": "ANY TIME CLINIC • HEALTH ATM",
+    "camera_pill_on": "Kiosk camera: on this step",
+    "camera_pill_off": "Kiosk camera: off",
+    "camera_pill_preview": "Kiosk camera: preview saved",
+    "camera_step_title": "STEP 4: RASH CAMERA CAPTURE & PREVIEW",
+    "camera_step_intro": "Align the affected skin area inside the framing brackets and capture.",
+    "camera_live": "LIVE PREVIEW ACTIVE",
+    "camera_position": "POSITION SKIN RASH WITHIN BRACKETS",
+    "camera_need_permission": "Rash photography was not authorized on the privacy screen. The camera stays off. Go back to Screen 02 and tick the photography box if you want a photo.",
+    "camera_preview_caption": "Captured preview. This picture is only in this visit's memory.",
+    "camera_retry": "Try the camera again",
+    "camera_quality": "This kiosk does not measure lighting or focus. Aim for: Proper Lighting • In Focus • Close-up View.",
+    "camera_retake": "Retake Photo",
+    "camera_confirm": "Confirm Photo & Continue",
+    "camera_guide_title": "CAMERA CAPTURE GUIDE",
+    "camera_guide_1": "Place forearm comfortably under the kiosk sensor camera.",
+    "camera_guide_2": "Hold steady for automatic focus and optimal exposure.",
+    "camera_guide_3": "Ensure the rash is clearly visible and centered.",
+    "camera_privacy_title": "STRICT PATIENT PRIVACY & DATA PROTECTION",
+    "camera_privacy_body": "Note: Your captured photo is used strictly for clinical assessment by a Registered Medical Practitioner (RMP). It is held only in this browser session and is not saved to disk or a database. Cancel clears it from this session. This demo cannot promise that the browser has erased every temporary copy.",
+    "camera_next_title": "EXPECTED NEXT STEPS",
+    "camera_next_body": "After confirmation, the system will assess image clarity and guide you through routine Health ATM vitals testing before routing to the RMP review queue.",
+    "camera_emergency": "Emergency Alert: For chest pain, severe shortness of breath, or bleeding, press Emergency Call immediately.",
+    "camera_emergency_button": "Emergency Call",
+    "camera_timer_label": "Session Timer",
+    "camera_help": "Help / Operator assistance",
+    "camera_cancel": "Cancel Session",
+    "camera_back": "Back",
+    "screen5_title": "Screen 05 is not built yet",
+    "screen5_body": "Vitals testing waits for your approval. The confirmed photo stays in this visit's memory until you cancel. It is not saved to disk.",
+    "screen5_back": "Back to rash camera",
+}
+
+# Shown in English at the bottom of Screen 05.
+TRIAGE_KEY_CAPABILITIES = (
+    "Executes clinician-approved warning-sign triage rules before unlocking "
+    "routine testing, displaying only permitted, calibrated tests: Hemoglobin (Hb), "
+    "Lipid Profile, HbA1c, Random Blood Sugar (RBS), Blood Pressure, SpO2, and Temperature."
+)
+
+# Screen 05 stays in English. The profile and checks are sample text, not a clearance.
+TRIAGE: dict[str, str] = {
+    "triage_kicker": "AI HEALTHCARE INTELLIGENCE",
+    "triage_clinic": "ANY TIME CLINIC • HEALTH ATM",
+    "triage_session": "SESSION ID: ATC-2026-1042",
+    "triage_site": "SITE: HYDERABAD • OXYGEN HOMES",
+    "triage_help": "Help",
+    "triage_battery": "Demonstration icon. This browser does not read a device battery.",
+    "triage_banner_title": "DETERMINISTIC SAFETY TRIAGE: PASSED • NO EMERGENCY RED FLAGS DETECTED",
+    "triage_banner_body": "Clinician-approved emergency triage protocols evaluated. No acute chest pain, dyspnea, or life-threatening symptoms reported. Patient is cleared to proceed with routine screening tests.",
+    "triage_demo_chip": "DEMONSTRATION STATUS — sample text, not a clinical clearance.",
+    "triage_protocol": "CLINICALLY VALIDATED PROTOCOL v1.2",
+    "triage_profile_title": "PATIENT CLINICAL PROFILE & PATHWAY",
+    "triage_patient_label": "Patient:",
+    "triage_patient_name": "Karthik R.",
+    "triage_patient_demo": "Male, 32",
+    "triage_complaint_label": "Complaint:",
+    "triage_complaint": "Localized rash & mild fatigue (2 days)",
+    "triage_sample_note": "Sample profile. These rows are not calculated from the transcript.",
+    "triage_checks_title": "Safety Checks Evaluated",
+    "triage_check_1": "Acute chest pain / cardiac symptoms:",
+    "triage_check_1_status": "ABSENT",
+    "triage_check_2": "Shortness of breath / respiratory distress:",
+    "triage_check_2_status": "ABSENT",
+    "triage_check_3": "Severe sudden dizziness or confusion:",
+    "triage_check_3_status": "ABSENT",
+    "triage_check_4": "High fever / systemic toxic signs:",
+    "triage_check_4_status": "ABSENT",
+    "triage_check_5": "Image warning signs (Rash evaluation):",
+    "triage_check_5_status": "NO URGENT CUES",
+    "triage_pathway": "Pathway Approved: Non-Urgent Diagnostic Routine Screening",
+    "triage_tests_title": "APPROVED SCREENING TESTS (CONNECTED ATC INSTRUMENTS)",
+    "triage_tests_intro": "Only tests matching your symptom profile and connected, functional devices are permitted.",
+    "triage_tests_demo": "Demonstration only. These instruments are not connected, and no measurement is taken on this screen.",
+    "triage_status_demo": "DEMO",
+    "triage_not_connected": "Not connected. No measurement is taken.",
+    "triage_test_1_title": "Blood Pressure & Heart Rate • Digital Sphygmomanometer",
+    "triage_test_1_protocol": "Protocol: 2-minute seated non-invasive cuff measurement. Evaluates systolic/diastolic pressure.",
+    "triage_test_1_prep": "Required preparation: Rest arm on support, keep still.",
+    "triage_test_1_device": "Device: ATC-BP-201 v1.4",
+    "triage_test_2_title": "Blood Oxygen & Pulse • Connected Pulse Oximeter",
+    "triage_test_2_protocol": "Protocol: Transcutaneous oxygen saturation (SpO₂) and pulse monitoring.",
+    "triage_test_2_prep": "Required preparation: Insert index finger into sensor.",
+    "triage_test_2_device": "Device: ATC-SPO2-305 v1.2",
+    "triage_test_3_title": "Body Temperature • Non-Contact Infrared Thermometer",
+    "triage_test_3_protocol": "Protocol: Infrared forehead thermal screening for core temperature validation.",
+    "triage_test_3_prep": "Required preparation: Position forehead near guided sensor.",
+    "triage_test_3_device": "Device: ATC-THERM-102 v2.1",
+    "triage_back": "Back to History Review",
+    "triage_cancel": "Cancel Session",
+    "triage_store_note": "All raw instrument measurements are stored with device IDs and timestamps. Final results require Registered Medical Practitioner (RMP) oversight.",
+    "triage_store_honest": "This demonstration does not record measurements.",
+    "triage_start": "START GUIDED TESTS",
+    "triage_estimate": "Estimated time: 4–5 minutes",
+    "screen6_title": "Screen 06 is not built yet",
+    "screen6_body": "Guided tests wait for your approval. No instrument is connected, and no measurement was taken.",
+    "screen6_back": "Back to safety triage",
+}
+
 
 def get_copy(language: str) -> dict[str, str | list[str]]:
-    """Return Screen 01 and Screen 02 sentences for the selected language."""
+    """Return the sentences for the selected language, plus English Screens 03, 04, and 05."""
     code = language if language in TEXT else "en"
     data: dict[str, str | list[str]] = dict(TEXT[code])
     data.update(CONSENT[code])
+    data.update(INTAKE)
+    data.update(CAMERA)
+    data.update(TRIAGE)
     data["help_lines"] = HELP[code]
     data["emergency_lines"] = EMERGENCY[code]
     return data

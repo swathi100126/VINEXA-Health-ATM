@@ -44,6 +44,46 @@ def inject_styles(font_step: int, language: str) -> None:
         div[data-testid="stDialog"] {{
             zoom: {zoom};
         }}
+        .vx-spec-kicker {{
+            color: #5E7388;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            margin: 0;
+        }}
+        .vx-spec-title {{
+            color: #10233F;
+            font-size: 1.55rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 0.22rem 0 0.45rem;
+        }}
+        .vx-spec-right {{
+            text-align: right;
+        }}
+        .vx-spec-badge {{
+            display: inline-block;
+            background: #D7ECFB;
+            color: #145A94;
+            border-radius: 999px;
+            padding: 0.22rem 0.7rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }}
+        .vx-spec-name {{
+            color: #10233F;
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin-top: 0.35rem;
+        }}
+        .vx-spec-line {{
+            height: 2px;
+            width: 100%;
+            background: #10233F;
+            margin: 0.1rem 0 0.85rem;
+            border-radius: 1px;
+        }}
         .st-key-kiosk_shell {{
             border: 2px solid #8AA4B8 !important;
             border-radius: 16px !important;
@@ -332,6 +372,742 @@ def inject_styles(font_step: int, language: str) -> None:
             border-top: 1px solid #E6EEF5;
             padding-top: 0.7rem;
             font-size: 0.82rem;
+        }}
+        .vx-intake-meta {{
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 0.45rem 0.7rem;
+            color: #5E7388;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }}
+        .vx-intake-steps {{
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem 0.45rem;
+            list-style: none;
+            margin: 0.35rem 0 0.9rem;
+            padding: 0.55rem 0 0.7rem;
+            border-bottom: 1px solid #E6EEF5;
+        }}
+        .vx-intake-steps i {{
+            color: #B7C9D6;
+            font-style: normal;
+        }}
+        .vx-intake-step {{
+            color: #8AA0B4;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }}
+        .vx-intake-step.is-current {{
+            color: #145A94;
+        }}
+        .vx-intake-step.is-done {{
+            color: #1A3148;
+        }}
+        .st-key-intake_voice,
+        .st-key-intake_summary {{
+            border: 1px solid #D5E6F2 !important;
+            border-radius: 16px !important;
+            padding: 0.85rem 0.95rem 0.7rem !important;
+            background: #ffffff;
+        }}
+        .vx-intake-title {{
+            color: #10233F;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            margin: 0 0 0.25rem;
+        }}
+        .vx-intake-intro,
+        .vx-demo-note,
+        .vx-demo-caption,
+        .vx-summary-wait,
+        .vx-add-note {{
+            color: #5E7388;
+            font-size: 0.86rem;
+            margin: 0 0 0.55rem;
+        }}
+        .vx-mic-card {{
+            background: #F4FBFD;
+            border: 1px solid #D7EEF5;
+            border-radius: 16px;
+            text-align: center;
+            padding: 0.85rem 0.7rem 0.55rem;
+            margin-bottom: 0.55rem;
+        }}
+        .vx-mic-badge {{
+            display: inline-block;
+            background: #E7F6F8;
+            color: #147E9A;
+            border-radius: 999px;
+            padding: 0.22rem 0.7rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }}
+        .vx-mic-card.is-standby .vx-mic-badge {{
+            background: #F4F7FA;
+            color: #5E7388;
+        }}
+        .vx-mic-row {{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            margin: 0.75rem 0 0.35rem;
+        }}
+        .vx-mic-circle {{
+            width: 86px;
+            height: 86px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 40% 35%, #5FE0E8, #1B8FD0 72%);
+            box-shadow: 0 8px 18px rgba(27, 143, 208, 0.25);
+        }}
+        .vx-mic-circle svg {{
+            width: 34px;
+            height: 34px;
+        }}
+        .vx-wave {{
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            height: 42px;
+        }}
+        .vx-wave span {{
+            width: 4px;
+            height: 18px;
+            border-radius: 4px;
+            background: #8FD8E4;
+            transform: scaleY(0.45);
+        }}
+        .vx-mic-card.is-active .vx-wave span {{
+            animation: vx-eq 0.9s ease-in-out infinite;
+            background: #1ECAD3;
+        }}
+        @keyframes vx-eq {{
+            0%, 100% {{ transform: scaleY(0.35); }}
+            50% {{ transform: scaleY(1); }}
+        }}
+        .vx-mic-status {{
+            color: #147E9A;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin: 0.2rem 0;
+        }}
+        .vx-quote,
+        .vx-original {{
+            color: #1A3148;
+            font-size: 0.88rem;
+            margin: 0.35rem 0 0.55rem;
+        }}
+        .vx-transcript-label {{
+            color: #8AA0B4;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.25rem;
+        }}
+        .vx-edited-note,
+        .vx-summary-edited,
+        .vx-edit-hint {{
+            color: #8A5A12;
+            background: #FFF8EC;
+            border-radius: 10px;
+            padding: 0.4rem 0.6rem;
+            font-size: 0.82rem;
+            margin: 0.35rem 0;
+        }}
+        .vx-group {{
+            color: #10233F;
+            font-size: 0.92rem;
+            font-weight: 800;
+            margin: 0.55rem 0 0.3rem;
+        }}
+        .vx-pills {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }}
+        .vx-pill {{
+            border-radius: 999px;
+            padding: 0.22rem 0.62rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }}
+        .vx-pill em {{
+            font-style: normal;
+            font-weight: 800;
+        }}
+        .vx-pill.is-confirmed {{
+            background: #E7F4FC;
+            color: #145A94;
+            border: 1px solid #B7D9F2;
+        }}
+        .vx-pill.is-unknown {{
+            background: #F4F7FA;
+            color: #5E7388;
+            border: 1px solid #D5E0E8;
+        }}
+        .vx-pill.is-denied {{
+            background: #FDECEC;
+            color: #9B2C2C;
+            border: 1px solid #F0C2C2;
+        }}
+        .vx-patient-note {{
+            background: #F3F9FD;
+            border: 1px solid #D5E6F2;
+            border-radius: 12px;
+            padding: 0.55rem 0.7rem;
+            margin-top: 0.45rem;
+        }}
+        .vx-patient-note strong {{
+            color: #10233F;
+        }}
+        .vx-patient-note p {{
+            color: #1A3148;
+            white-space: pre-wrap;
+            margin: 0.25rem 0 0;
+        }}
+        .vx-intake-alert {{
+            color: #9B2C2C;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin: 0 0 0.35rem;
+        }}
+        .st-key-confirm_transcript button,
+        .st-key-intake_proceed button,
+        .st-key-start_recording button {{
+            background: linear-gradient(90deg, #1B7FE0 0%, #1ECAD3 100%) !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 12px !important;
+            min-height: 46px;
+            font-weight: 800;
+        }}
+        .st-key-edit_transcript button,
+        .st-key-stop_recording button,
+        .st-key-intake_back button,
+        .st-key-intake_cancel button,
+        .st-key-add_missing button {{
+            background: #ffffff !important;
+            color: #10233F !important;
+            border: 1.5px solid #8AA4B8 !important;
+            border-radius: 12px !important;
+            min-height: 46px;
+            font-weight: 700;
+        }}
+        .st-key-symptom_transcript textarea {{
+            border: 1px solid #D5E3EE !important;
+            border-radius: 12px !important;
+            color: #10233F;
+        }}
+        .vx-camera-meta {{
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.7rem;
+            color: #5E7388;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }}
+        .vx-cam-pill {{
+            border-radius: 999px;
+            padding: 0.18rem 0.6rem;
+            background: #F4F7FA;
+            color: #5E7388;
+        }}
+        .vx-cam-pill.is-on {{
+            background: #E5F8EF;
+            color: #0E7A45;
+        }}
+        .vx-cam-pill.is-saved {{
+            background: #E7F4FC;
+            color: #145A94;
+        }}
+        .vx-cam-steps {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem 1rem;
+            list-style: none;
+            margin: 0.2rem 0 1rem;
+            padding: 0.7rem 0;
+            border-top: 1px solid #E6EEF5;
+            border-bottom: 1px solid #E6EEF5;
+        }}
+        .vx-cam-step {{
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: #8AA0B4;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }}
+        .vx-cam-step span {{
+            width: 1.4rem;
+            height: 1.4rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #D5E3EE;
+            background: #ffffff;
+        }}
+        .vx-cam-step.is-done span {{
+            background: #1B8FD0;
+            border-color: #1B8FD0;
+            color: #ffffff;
+        }}
+        .vx-cam-step.is-current {{
+            color: #145A94;
+        }}
+        .vx-cam-step.is-current span {{
+            background: #E7F8FB;
+            border: 3px solid #1ECAD3;
+            color: #145A94;
+        }}
+        .st-key-rash_preview {{
+            position: relative;
+            background: #F4FBFD;
+            border: 1px solid #D7EEF5;
+            border-radius: 16px;
+            padding: 0.8rem 0.8rem 0.4rem;
+            margin-bottom: 0.55rem;
+        }}
+        .vx-brackets {{
+            pointer-events: none;
+            position: absolute;
+            left: 18%;
+            right: 18%;
+            top: 22%;
+            bottom: 28%;
+        }}
+        .vx-brackets i {{
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border: 3px solid #1ECAD3;
+        }}
+        .vx-brackets .tl {{ top: 0; left: 0; border-right: 0; border-bottom: 0; }}
+        .vx-brackets .tr {{ top: 0; right: 0; border-left: 0; border-bottom: 0; }}
+        .vx-brackets .bl {{ bottom: 0; left: 0; border-right: 0; border-top: 0; }}
+        .vx-brackets .br {{ bottom: 0; right: 0; border-left: 0; border-top: 0; }}
+        .vx-cam-badge {{
+            display: inline-block;
+            background: #E7F4FC;
+            color: #145A94;
+            border-radius: 999px;
+            padding: 0.2rem 0.65rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.45rem;
+        }}
+        .vx-cam-badge.is-live {{
+            background: #E5F8EF;
+            color: #0E7A45;
+        }}
+        .vx-cam-position {{
+            color: #5E7388;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            margin: 0 0 0.4rem;
+        }}
+        .vx-cam-denied {{
+            background: #FFF8EC;
+            color: #8A5A12;
+            border-radius: 12px;
+            padding: 0.8rem;
+            min-height: 140px;
+        }}
+        .vx-cam-quality {{
+            color: #0E7A45;
+            background: #E5F8EF;
+            border-radius: 10px;
+            padding: 0.4rem 0.65rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }}
+        .vx-cam-card {{
+            border: 1px solid #D5E6F2;
+            border-radius: 16px;
+            padding: 0.8rem 0.9rem;
+            margin-bottom: 0.7rem;
+            background: #ffffff;
+        }}
+        .vx-cam-card h3 {{
+            color: #10233F;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            margin: 0 0 0.4rem;
+        }}
+        .vx-cam-card p {{
+            color: #1A3148;
+            font-size: 0.86rem;
+            margin: 0;
+        }}
+        .vx-cam-card.is-privacy {{
+            background: #F3FBFD;
+        }}
+        .vx-lock {{
+            width: 18px;
+            height: 18px;
+            vertical-align: -3px;
+            margin-right: 0.35rem;
+        }}
+        .vx-cam-guide {{
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }}
+        .vx-cam-guide li {{
+            display: flex;
+            gap: 0.45rem;
+            color: #1A3148;
+            font-size: 0.86rem;
+            margin: 0.35rem 0;
+        }}
+        .vx-cam-guide span {{
+            color: #145A94;
+            font-weight: 800;
+        }}
+        .vx-cam-timer {{
+            color: #10233F;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-align: right;
+            margin: 0 0 0.35rem;
+        }}
+        .st-key-camera_confirm button:not(:disabled) {{
+            background: linear-gradient(90deg, #1B7FE0 0%, #1ECAD3 100%) !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 12px !important;
+            min-height: 46px;
+            font-weight: 800;
+        }}
+        .st-key-camera_confirm button:disabled {{
+            background: #E6EEF5 !important;
+            color: #8AA0B4 !important;
+            border-radius: 12px !important;
+            min-height: 46px;
+            font-weight: 800;
+        }}
+        .st-key-camera_retake button,
+        .st-key-camera_back button,
+        .st-key-camera_cancel button,
+        .st-key-camera_help button,
+        .st-key-camera_retry button {{
+            background: #ffffff !important;
+            color: #10233F !important;
+            border: 1.5px solid #8AA4B8 !important;
+            border-radius: 12px !important;
+            min-height: 46px;
+            font-weight: 700;
+        }}
+        .vx-triage-meta {{
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.9rem;
+            color: #5E7388;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.35rem;
+        }}
+        .vx-triage-lang {{
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            border: 1px solid #D5E3EE;
+            border-radius: 999px;
+            padding: 0.28rem 0.7rem;
+            color: #10233F;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: #ffffff;
+        }}
+        .vx-triage-lang svg,
+        .vx-triage-battery svg {{
+            width: 16px;
+            height: 16px;
+        }}
+        .vx-triage-battery {{
+            display: inline-flex;
+            align-items: center;
+            color: #5E7388;
+        }}
+        .st-key-triage_help button {{
+            background: #ffffff !important;
+            color: #145A94 !important;
+            border: 1px solid #D5E3EE !important;
+            border-radius: 999px !important;
+            min-height: 36px;
+            min-width: 36px;
+            padding: 0.15rem 0.45rem !important;
+        }}
+        .vx-triage-steps {{
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem 0.15rem;
+            list-style: none;
+            margin: 0.35rem 0 0.8rem;
+            padding: 0.65rem 0.1rem;
+            border-top: 1px solid #E6EEF5;
+            border-bottom: 1px solid #E6EEF5;
+        }}
+        .vx-triage-step {{
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #8AA0B4;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }}
+        .vx-triage-step span {{
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #D5E3EE;
+            background: #ffffff;
+            font-size: 0.68rem;
+        }}
+        .vx-triage-step.is-done {{
+            color: #0E7A45;
+        }}
+        .vx-triage-step.is-done span {{
+            background: #12B981;
+            border-color: #12B981;
+            color: #ffffff;
+        }}
+        .vx-triage-step.is-current {{
+            color: #0E7490;
+            border-bottom: 2px solid #1ECAD3;
+            padding-bottom: 0.12rem;
+        }}
+        .vx-triage-step.is-current span {{
+            background: #E7F8FB;
+            border: 2px solid #1ECAD3;
+            color: #0E7490;
+        }}
+        .vx-triage-step:not(:last-child)::after {{
+            content: "→";
+            margin-left: 0.35rem;
+            color: #8AA0B4;
+            font-weight: 700;
+        }}
+        .vx-triage-banner {{
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            background: #E8F8EF;
+            border: 1px solid #B7E4C7;
+            border-radius: 14px;
+            padding: 0.8rem 0.9rem;
+            margin-bottom: 0.85rem;
+        }}
+        .vx-triage-shield {{
+            flex: 0 0 auto;
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+            background: #12B981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }}
+        .vx-triage-shield svg {{
+            width: 22px;
+            height: 22px;
+        }}
+        .vx-triage-banner-copy {{
+            flex: 1 1 auto;
+            min-width: 0;
+        }}
+        .vx-triage-banner h2 {{
+            color: #0E7A45;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            margin: 0 0 0.25rem;
+        }}
+        .vx-triage-banner p {{
+            color: #1A3148;
+            font-size: 0.82rem;
+            margin: 0 0 0.4rem;
+        }}
+        .vx-triage-demo {{
+            display: inline-block;
+            background: #FFF4D6;
+            color: #8A5A12;
+            border-radius: 999px;
+            padding: 0.16rem 0.55rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }}
+        .vx-triage-protocol {{
+            flex: 0 0 auto;
+            background: #ffffff;
+            color: #0E7A45;
+            border: 1px solid #B7E4C7;
+            border-radius: 999px;
+            padding: 0.22rem 0.55rem;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+        }}
+        .vx-triage-card {{
+            border: 1px solid #D5E6F2;
+            border-radius: 16px;
+            padding: 0.85rem 0.95rem 0.7rem;
+            background: #ffffff;
+            margin-bottom: 0.7rem;
+        }}
+        .vx-triage-card h3 {{
+            color: #10233F;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            margin: 0 0 0.45rem;
+        }}
+        .vx-triage-card h4 {{
+            color: #10233F;
+            font-size: 0.86rem;
+            font-weight: 800;
+            margin: 0.55rem 0 0.3rem;
+        }}
+        .vx-triage-patient,
+        .vx-triage-intro {{
+            color: #1A3148;
+            font-size: 0.86rem;
+            margin: 0;
+        }}
+        .vx-triage-sample {{
+            color: #8A5A12;
+            background: #FFF8EC;
+            border-radius: 8px;
+            padding: 0.35rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin: 0.45rem 0 0.2rem;
+        }}
+        .vx-triage-checks {{
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }}
+        .vx-triage-checks li {{
+            display: flex;
+            gap: 0.4rem;
+            align-items: flex-start;
+            color: #1A3148;
+            font-size: 0.82rem;
+            margin: 0.32rem 0;
+        }}
+        .vx-triage-checks i {{
+            color: #12B981;
+            font-style: normal;
+            font-weight: 800;
+        }}
+        .vx-triage-checks b {{
+            color: #0E7A45;
+        }}
+        .vx-triage-pathway {{
+            color: #10233F;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin: 0.7rem 0 0.15rem;
+        }}
+        .vx-triage-test {{
+            display: flex;
+            gap: 0.7rem;
+            border-top: 1px solid #E6EEF5;
+            padding: 0.7rem 0 0.15rem;
+            margin-top: 0.45rem;
+        }}
+        .vx-triage-icon {{
+            flex: 0 0 auto;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            background: #E7F6FB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }}
+        .vx-triage-icon svg {{
+            width: 22px;
+            height: 22px;
+        }}
+        .vx-triage-test h4 {{
+            margin: 0 0 0.2rem;
+            font-size: 0.86rem;
+        }}
+        .vx-triage-test p {{
+            color: #5E7388;
+            font-size: 0.78rem;
+            margin: 0.12rem 0;
+        }}
+        .vx-triage-device {{
+            color: #1A3148 !important;
+            margin-top: 0.28rem !important;
+        }}
+        .vx-triage-demo-pill {{
+            display: inline-block;
+            background: #FFF4D6;
+            color: #8A5A12;
+            border-radius: 999px;
+            padding: 0.08rem 0.45rem;
+            font-size: 0.68rem;
+            letter-spacing: 0.04em;
+        }}
+        .vx-triage-note {{
+            color: #5E7388;
+            font-size: 0.75rem;
+            text-align: center;
+            margin: 0;
+        }}
+        .vx-triage-note b {{
+            color: #8A5A12;
+        }}
+        .vx-triage-estimate {{
+            color: #5E7388;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 0.28rem 0 0;
+        }}
+        .st-key-triage_start button {{
+            background: linear-gradient(90deg, #1B7FE0 0%, #1ECAD3 100%) !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 12px !important;
+            min-height: 48px;
+            font-weight: 800;
+        }}
+        .st-key-triage_back button,
+        .st-key-triage_cancel button {{
+            background: #ffffff !important;
+            color: #10233F !important;
+            border: 1.5px solid #8AA4B8 !important;
+            border-radius: 12px !important;
+            min-height: 46px;
+            font-weight: 700;
+        }}
+        .vx-keycaps {{
+            overflow-wrap: break-word;
         }}
         </style>
         """

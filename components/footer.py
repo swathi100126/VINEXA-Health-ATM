@@ -38,10 +38,11 @@ def render_footer(copy: dict[str, str | list[str]]) -> None:
                 key="emergency_assistance",
                 width="stretch",
             ):
-                _open_emergency(copy)
+                open_emergency(copy)
 
 
-def _open_emergency(copy: dict[str, str | list[str]]) -> None:
+def open_emergency(copy: dict[str, str | list[str]]) -> None:
+    """Open the emergency guidance. It does not give treatment."""
     @st.dialog(str(copy["emergency_button"]), width="medium", icon=":material/emergency:")
     def _dialog() -> None:
         lines = copy["emergency_lines"]
