@@ -38,6 +38,7 @@ DEFAULTS = {
     "camera_started_at": 0.0,
     "session_cancel_requested": False,
     "execution_slots": None,
+    "closure_clear_requested": False,
 }
 
 
@@ -46,12 +47,15 @@ def init_state() -> None:
     for key, value in DEFAULTS.items():
         if key not in st.session_state:
             st.session_state[key] = value
-    if st.session_state.get("session_cancel_requested"):
+    if st.session_state.get("session_cancel_requested") or st.session_state.get(
+        "closure_clear_requested"
+    ):
         clear_camera_fields()
         clear_intake_fields()
         clear_consent_fields()
         clear_execution_fields()
         st.session_state.session_cancel_requested = False
+        st.session_state.closure_clear_requested = False
     if st.session_state.get("intake_clear_requested"):
         clear_intake_fields()
     if st.session_state.get("rash_clear_requested"):
@@ -145,10 +149,23 @@ def show_execution() -> None:
 
 
 def show_screen_seven_placeholder() -> None:
-    """Temporary stop after a complete demonstration. Screen 07 is not built."""
-    st.session_state.view = "screen_07_placeholder"
+    """Old temporary stop. Proceed now opens Screen 07."""
+    show_summary()
+
+
+def show_summary() -> None:
+    """Open Screen 07. Samples, the transcript, and the photo stay as they are."""
+    st.session_state.view = "summary"
     st.session_state.camera_enabled = False
     st.session_state.mic_enabled = False
+
+
+def show_closure() -> None:
+    """Open Screen 08 and clear this visit's memory on the next run."""
+    st.session_state.view = "closure"
+    st.session_state.camera_enabled = False
+    st.session_state.mic_enabled = False
+    st.session_state.closure_clear_requested = True
 
 
 def fill_demo_execution() -> None:

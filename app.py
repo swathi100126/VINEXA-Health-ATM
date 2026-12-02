@@ -5,6 +5,8 @@ Screen 03 is the voice symptom intake page.
 Screen 04 is the rash camera page.
 Screen 05 is the demonstration safety triage page.
 Screen 06 is the demonstration test execution page.
+Screen 07 is the health summary page.
+Screen 08 is the session closure page.
 Shared pieces live in components/. The Groq key check lives in backend/.
 """
 
@@ -14,6 +16,7 @@ from components.camera import (
     render_camera,
     render_camera_key_capabilities,
 )
+from components.closure import render_closure, render_closure_key_capabilities
 from components.consent import (
     render_consent,
     render_key_capabilities,
@@ -27,6 +30,7 @@ from components.execution import (
 )
 from components.footer import render_footer
 from components.header import render_header
+from components.summary import render_summary, render_summary_key_capabilities
 from components.intake import (
     render_intake,
     render_intake_key_capabilities,
@@ -64,6 +68,12 @@ with st.container(border=True, key="kiosk_shell"):
     elif view == "execution":
         render_execution(copy)
         render_execution_key_capabilities()
+    elif view == "summary":
+        render_summary(copy)
+        render_summary_key_capabilities()
+    elif view == "closure":
+        render_closure(copy)
+        render_closure_key_capabilities()
     elif view == "screen_07_placeholder":
         render_screen_seven_placeholder(copy)
     elif view == "screen_06_placeholder":

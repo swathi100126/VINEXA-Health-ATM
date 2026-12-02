@@ -620,9 +620,109 @@ EXECUTION: dict[str, str] = {
     "screen7_back": "Back to test execution",
 }
 
+# Shown in English at the bottom of Screen 07.
+SUMMARY_KEY_CAPABILITIES = (
+    "Four-quadrant report strictly separating (1) Patient-Reported Facts, "
+    "(2) Direct Measured Device Findings, (3) AI Interpretation with confirmed "
+    "rash photo (clearly labelled as non-diagnostic), and (4) Clinician-Led Next "
+    "Steps with print and QR download options."
+)
+
+# Screen 07 stays in English. The Karthik block is a sample, not this visit.
+SUMMARY: dict[str, str] = {
+    "sum_clinic": "ANY TIME CLINIC • HEALTH ATM",
+    "sum_step_label": "STEP 7: PATIENT HEALTH SUMMARY & NEXT STEPS",
+    "sum_session": "SESSION ID: ATC-2026-1104",
+    "sum_session_note": "Demonstration session id. Not a live visit id.",
+    "sum_site": "Oxygen Homes, Hyderabad",
+    "sum_clock": "Demonstration clock — no visit time was recorded.",
+    "sum_demo_profile": "Demonstration profile — not confirmed for this visit.",
+    "sum_patient_line": "Patient Information: Karthik R. | Age: 32 | Male",
+    "sum_complaint_label": "Chief Complaint:",
+    "sum_complaint": "Intense itching, localized erythematous rash on right forearm for 2 days.",
+    "sum_history_label": "Onset & History:",
+    "sum_history": "Started approximately 48 hours after outdoor activity. No systemic symptoms, no fever, no breathing difficulty, no known allergies.",
+    "sum_confirmed_badge": "CONFIRMED BY PATIENT",
+    "sum_confirmed_title": "Words confirmed on Screen 03",
+    "sum_nothing_confirmed": "Nothing from this visit was confirmed by the patient.",
+    "sum_device_strip": "DIRECT INSTRUMENT READINGS • VERIFIED HARDWARE CAPTURE — sample wording, not a device check.",
+    "sum_demo_chip": "DEMO VALUE",
+    "sum_pending": "Pending",
+    "sum_no_time": "Timestamp: no device time was received.",
+    "sum_device_footer": "Sample wording: Captured directly from connected ATC Health ATM devices. Quality: Verified, no errors. These are not verified hardware readings.",
+    "sum_bp_label": "Blood Pressure:",
+    "sum_ox_label": "Blood Oxygen:",
+    "sum_temp_label": "Body Temperature:",
+    "sum_ai_strip": "AI-GUIDED CARE NAVIGATION • NOT A CLINICAL DIAGNOSIS • REQUIRES RMP REVIEW",
+    "sum_ai_sample": "Sample wording. This kiosk did not analyze the photo, and this is not a diagnosis.",
+    "sum_observe_label": "Preliminary Observation:",
+    "sum_observe": "Visual assessment of localized forearm photograph suggests a possible mild skin irritation pattern.",
+    "sum_safety_label": "Clinical Safety Check:",
+    "sum_safety": "No systemic red flags detected in the demonstration information. Vital signs should be reviewed against appropriate clinical reference ranges.",
+    "sum_disclaimer": "This AI summary assists care navigation and cannot prescribe, treat, or replace professional medical judgment.",
+    "sum_no_photo": "No rash photo is in this visit.",
+    "sum_photo_caption": "Photo from this visit. Held only in browser memory.",
+    "sum_next_kicker": "CLINICIAN-LED CARE NAVIGATION",
+    "sum_next_note": "General steps for a clinician to review. Not a prescription.",
+    "sum_next_1": "Registered Medical Practitioner (RMP) Review: Case routed to attending on-call physician for review.",
+    "sum_next_2": "Specialist Follow-up: Dermatologist consultation may be recommended if erythema or pruritus worsens or persists beyond 48 hours.",
+    "sum_next_3": "General Care: Avoid scratching; avoid topical irritants; wash affected area gently.",
+    "sum_next_4": "Emergency Guidance: If you experience swelling of face/lips, shortness of breath, or spreading hives, seek emergency care immediately.",
+    "sum_exit": "Your session is complete. The local kiosk data will securely clear once you exit.",
+    "sum_exit_honest": "Finish clears this visit's memory. This demo cannot promise that the browser has erased every temporary copy.",
+    "sum_print": "PRINT HEALTH REPORT",
+    "sum_print_note": "Opens the browser print window. No kiosk printer is connected.",
+    "sum_qr": "GET QR CODE ON PHONE",
+    "sum_qr_note": "Scan QR to Download PDF is not available. No report file is created.",
+    "sum_finish": "FINISH & RESET KIOSK",
+    "sum_back": "Back to Vitals",
+    "sum_s1": "SECTION 1: PATIENT-REPORTED FACTS",
+    "sum_s2": "SECTION 2: MEASURED DEVICE FINDINGS",
+    "sum_s3": "SECTION 3: AI INTERPRETATION (NOT A DIAGNOSIS)",
+    "sum_s4": "SECTION 4: RECOMMENDED NEXT STEPS & RMP REVIEW",
+}
+
+# Shown in English at the bottom of Screen 08.
+CLOSURE_KEY_CAPABILITIES = (
+    "Confirms completion of the health check, verifies permanent deletion of "
+    "temporary transcripts, rash images, and local caches from the kiosk terminal "
+    "for cross-patient privacy, and resets cleanly to the home screen."
+)
+
+# Screen 08 stays in English. Statuses say what this app actually did.
+CLOSURE: dict[str, str] = {
+    "close_kicker": "AI HEALTHCARE INTELLIGENCE",
+    "close_clinic": "ANY TIME CLINIC • HEALTH ATM",
+    "close_title": "SCREEN 8: SESSION CLOSURE & THANK YOU",
+    "close_session": "SESSION ID: ATC-2026-1042 • COMPLETED",
+    "close_session_note": "Demonstration session id. Not a live visit id.",
+    "close_clock": "Demonstration clock — no completion time was recorded.",
+    "close_site": "Hyderabad • Oxygen Homes",
+    "close_thanks": "Thank You for Visiting VINEXA Health ATM — Visit Again!",
+    "close_subtitle": "Your health check session is complete. Smarter care for a healthier tomorrow.",
+    "close_privacy_title": "Session Ended & Personal Data Cleared for Next Patient",
+    "close_privacy_body": "This visit's transcript, photo, consent, and sample readings were cleared from this browser session. This app does not write those to disk, so there is no temporary file to delete. It cannot promise that the browser has erased every temporary copy.",
+    "close_card_report": "REPORT",
+    "close_card_report_status": "NOT SENT",
+    "close_card_report_body": "No report was sent to a mobile number.",
+    "close_card_vitals": "VITALS",
+    "close_card_vitals_status": "NOT SAVED",
+    "close_card_vitals_body": "BP, SpO₂, and temperature were not written to a file.",
+    "close_card_rmp": "RMP",
+    "close_card_rmp_status": "NOT SENT",
+    "close_card_rmp_body": "No clinician was notified.",
+    "close_home": "RETURN TO HOME",
+    "close_timer": "Kiosk will reset automatically in 15 seconds",
+    "close_timer_honest": "Automatic reset is not running. Press Return to Home.",
+    "close_print": "Print Receipt / Summary",
+    "close_print_note": "Opens the browser print window. No receipt printer is connected.",
+    "close_footer": "VINEXA AI Healthcare Intelligence Platform • Any Time Clinic Ecosystem • For emergency services call 108",
+    "close_closed": "8. Session Closed",
+}
+
 
 def get_copy(language: str) -> dict[str, str | list[str]]:
-    """Return the sentences for the selected language, plus English Screens 03 through 06."""
+    """Return the sentences for the selected language, plus English Screens 03 through 08."""
     code = language if language in TEXT else "en"
     data: dict[str, str | list[str]] = dict(TEXT[code])
     data.update(CONSENT[code])
@@ -630,6 +730,8 @@ def get_copy(language: str) -> dict[str, str | list[str]]:
     data.update(CAMERA)
     data.update(TRIAGE)
     data.update(EXECUTION)
+    data.update(SUMMARY)
+    data.update(CLOSURE)
     data["help_lines"] = HELP[code]
     data["emergency_lines"] = EMERGENCY[code]
     return data

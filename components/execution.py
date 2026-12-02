@@ -19,7 +19,7 @@ from components.state import (
     repeat_execution,
     request_session_cancel,
     show_execution,
-    show_screen_seven_placeholder,
+    show_summary,
 )
 
 LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "logo_mark.png"
@@ -259,7 +259,7 @@ def _render_bottom(copy: dict[str, str | list[str]], ready: bool) -> None:
             type="primary",
             disabled=not ready,
         ) and ready:
-            show_screen_seven_placeholder()
+            show_summary()
             st.rerun()
 
 

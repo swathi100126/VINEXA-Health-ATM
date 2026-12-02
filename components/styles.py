@@ -1423,6 +1423,349 @@ def inject_styles(font_step: int, language: str) -> None:
             min-height: 46px;
             font-weight: 700;
         }}
+        .vx-sum-step {{
+            color: #10233F;
+            font-size: 1rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 0;
+        }}
+        .vx-sum-steps {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.45rem;
+            list-style: none;
+            margin: 0.45rem 0;
+            padding: 0.45rem 0;
+            border-top: 1px solid #E6EEF5;
+            border-bottom: 1px solid #E6EEF5;
+        }}
+        .vx-sum-steps .vx-sum-step {{
+            display: flex;
+            align-items: center;
+            gap: 0.28rem;
+            color: #8AA0B4;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-align: left;
+        }}
+        .vx-sum-steps .vx-sum-step span {{
+            width: 1.15rem;
+            height: 1.15rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #12B981;
+            color: #ffffff;
+            font-size: 0.66rem;
+        }}
+        .vx-sum-steps .vx-sum-step.is-current {{
+            color: #0E7490;
+            border-bottom: 2px solid #1ECAD3;
+        }}
+        .vx-sum-steps .vx-sum-step.is-current span {{
+            background: #E7F8FB;
+            color: #0E7490;
+            border: 2px solid #1ECAD3;
+        }}
+        .vx-sum-meta {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem 0.8rem;
+            color: #5E7388;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+        }}
+        .vx-sum-card {{
+            border: 1px solid #D5E6F2;
+            border-radius: 16px;
+            padding: 0.8rem 0.9rem;
+            margin-bottom: 0.7rem;
+            background: #ffffff;
+        }}
+        .vx-sum-card h3 {{
+            color: #10233F;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            margin: 0 0 0.4rem;
+        }}
+        .vx-sum-card h4 {{
+            color: #145A94;
+            font-size: 0.86rem;
+            font-weight: 800;
+            margin: 0 0 0.35rem;
+        }}
+        .vx-sum-card p,
+        .vx-sum-next li {{
+            color: #1A3148;
+            font-size: 0.82rem;
+            margin: 0.28rem 0;
+        }}
+        .st-key-summary_interpret {{
+            background: #F3FBFD;
+            border: 1px solid #B7E4F2;
+            border-radius: 16px;
+            padding: 0.8rem 0.9rem;
+            margin-bottom: 0.7rem;
+        }}
+        .vx-sum-heading {{
+            color: #10233F;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            margin: 0 0 0.4rem;
+        }}
+        .vx-sum-ai-copy p {{
+            color: #1A3148;
+            font-size: 0.82rem;
+            margin: 0.28rem 0;
+        }}
+        .vx-sum-sample {{
+            color: #8A5A12 !important;
+            background: #FFF8EC;
+            border-radius: 8px;
+            padding: 0.35rem 0.5rem;
+            font-size: 0.75rem !important;
+            font-weight: 700;
+        }}
+        .vx-sum-badge {{
+            display: inline-block;
+            background: #E7F4FC;
+            color: #145A94 !important;
+            border-radius: 999px;
+            padding: 0.16rem 0.55rem;
+            font-size: 0.72rem !important;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+        }}
+        .vx-sum-strip {{
+            background: #E7F4FC;
+            color: #145A94 !important;
+            border-radius: 8px;
+            padding: 0.35rem 0.5rem;
+            font-size: 0.72rem !important;
+            font-weight: 800;
+        }}
+        .vx-sum-strip.is-alert {{
+            background: #E7F8FB;
+            color: #0E7490 !important;
+        }}
+        .vx-sum-demo {{
+            display: inline-block;
+            background: #FFF4D6;
+            color: #8A5A12;
+            border-radius: 999px;
+            padding: 0.08rem 0.45rem;
+            font-size: 0.68rem;
+            font-weight: 800;
+        }}
+        .vx-sum-disclaimer {{
+            font-weight: 700;
+        }}
+        .vx-sum-fine,
+        .vx-sum-wait {{
+            color: #5E7388 !important;
+            font-size: 0.75rem !important;
+        }}
+        .vx-sum-nophoto {{
+            background: #F4F7FA;
+            color: #5E7388;
+            border: 1px dashed #8AA4B8;
+            border-radius: 12px;
+            padding: 1rem 0.6rem;
+            text-align: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }}
+        .vx-sum-next {{
+            margin: 0.2rem 0 0.4rem;
+            padding-left: 1.2rem;
+        }}
+        .vx-sum-exit {{
+            color: #5E7388;
+            font-size: 0.78rem;
+            margin: 0.2rem 0 0.55rem;
+        }}
+        .vx-sum-exit b {{
+            color: #8A5A12;
+        }}
+        .st-key-summary_finish button {{
+            background: #10233F !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 12px !important;
+            min-height: 48px;
+            font-weight: 800;
+        }}
+        .st-key-summary_print button,
+        .st-key-summary_back button {{
+            background: #ffffff !important;
+            color: #10233F !important;
+            border: 1.5px solid #8AA4B8 !important;
+            border-radius: 12px !important;
+            min-height: 48px;
+            font-weight: 700;
+        }}
+        .st-key-summary_qr button:disabled {{
+            background: #E6EEF5 !important;
+            color: #8AA0B4 !important;
+            border-radius: 12px !important;
+            min-height: 48px;
+            font-weight: 700;
+        }}
+        .vx-close-meta {{
+            text-align: right;
+            color: #5E7388;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }}
+        .vx-close-meta span {{
+            display: block;
+            margin-top: 0.15rem;
+        }}
+        .vx-close-screen {{
+            color: #10233F;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+        }}
+        .vx-close-thanks {{
+            color: #10233F;
+            font-size: 1.35rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 0.4rem 0 0.3rem;
+        }}
+        .vx-close-sub {{
+            color: #5E7388;
+            text-align: center;
+            font-size: 0.95rem;
+            margin: 0 0 0.8rem;
+        }}
+        .vx-close-privacy {{
+            display: flex;
+            gap: 0.7rem;
+            align-items: flex-start;
+            background: #E7F8FB;
+            border: 1px solid #B7E4F2;
+            border-radius: 14px;
+            padding: 0.8rem 0.9rem;
+            margin-bottom: 0.8rem;
+        }}
+        .vx-close-check {{
+            flex: 0 0 auto;
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: #12B981;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }}
+        .vx-close-privacy h3 {{
+            color: #0E7490;
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin: 0 0 0.25rem;
+        }}
+        .vx-close-privacy p {{
+            color: #1A3148;
+            font-size: 0.82rem;
+            margin: 0;
+        }}
+        .vx-close-cards {{
+            display: flex;
+            gap: 0.7rem;
+            margin-bottom: 0.9rem;
+        }}
+        .vx-close-card {{
+            flex: 1;
+            border: 1px solid #D5E6F2;
+            border-radius: 14px;
+            padding: 0.75rem 0.7rem;
+            text-align: center;
+            background: #ffffff;
+        }}
+        .vx-close-card svg {{
+            width: 28px;
+            height: 28px;
+        }}
+        .vx-close-card h3 {{
+            color: #10233F;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            margin: 0.35rem 0 0.2rem;
+        }}
+        .vx-close-card b {{
+            display: inline-block;
+            background: #FFF4D6;
+            color: #8A5A12;
+            border-radius: 999px;
+            padding: 0.12rem 0.5rem;
+            font-size: 0.72rem;
+        }}
+        .vx-close-card p {{
+            color: #5E7388;
+            font-size: 0.78rem;
+            margin: 0.35rem 0 0;
+        }}
+        .vx-close-timer {{
+            color: #5E7388;
+            font-size: 0.75rem;
+            text-align: center;
+            margin: 0.35rem 0 0;
+        }}
+        .vx-close-timer b {{
+            color: #8A5A12;
+        }}
+        .vx-close-foot {{
+            color: #5E7388;
+            font-size: 0.78rem;
+            text-align: center;
+            margin: 0.8rem 0 0.4rem;
+        }}
+        .vx-close-steps {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.7rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+        }}
+        .vx-close-steps li {{
+            display: flex;
+            align-items: center;
+            gap: 0.28rem;
+            color: #0E7A45;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }}
+        .vx-close-steps span {{
+            width: 1.15rem;
+            height: 1.15rem;
+            border-radius: 999px;
+            background: #12B981;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.66rem;
+        }}
+        .st-key-closure_home button {{
+            background: linear-gradient(90deg, #1B7FE0 0%, #1ECAD3 100%) !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 12px !important;
+            min-height: 48px;
+            font-weight: 800;
+        }}
         </style>
         """
     )
