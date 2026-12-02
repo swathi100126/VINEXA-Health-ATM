@@ -712,17 +712,293 @@ CLOSURE: dict[str, str] = {
     "close_card_rmp_status": "NOT SENT",
     "close_card_rmp_body": "No clinician was notified.",
     "close_home": "RETURN TO HOME",
+    "close_next": "Continue to Screen 09  →",
+    "close_next_note": "Opens the unusable-photo and offline-device fallback.",
     "close_timer": "Kiosk will reset automatically in 15 seconds",
     "close_timer_honest": "Automatic reset is not running. Press Return to Home.",
     "close_print": "Print Receipt / Summary",
-    "close_print_note": "Opens the browser print window. No receipt printer is connected.",
+    "close_print_note": "Opens the browser print window, then opens Screen 09 when that window closes. No receipt printer is connected.",
     "close_footer": "VINEXA AI Healthcare Intelligence Platform • Any Time Clinic Ecosystem • For emergency services call 108",
     "close_closed": "8. Session Closed",
 }
 
+# Shown in English at the bottom of Screen 09.
+FALLBACK_KEY_CAPABILITIES = (
+    "Handles blurry or poorly lit rash images by allowing retake or continuing "
+    "without assigning any invented condition category, and provides authorized "
+    "operator manual entry (explicitly labelled as manual) or test deferral when "
+    "a POC analyzer is offline."
+)
+
+# Screen 09 stays in English. The forearm picture is a labelled demonstration.
+FALLBACK: dict[str, str] = {
+    "fb_kicker": "AI HEALTHCARE INTELLIGENCE",
+    "fb_title": "UNUSABLE IMAGE & DEVICE FALLBACK PROTOCOL SCREEN",
+    "fb_session": "SESSION ID: ATC-2026-1104",
+    "fb_site": "SITE: HYDERABAD - OXYGEN HOMES",
+    "fb_banner_title": "FALLBACK PROTOCOL ACTIVE",
+    "fb_banner_heading": "QUALITY NOTICE & DEVICE FALLBACK ACTIVE:",
+    "fb_banner_body": "Unusable photo detected & point-of-care analyzer connection offline. Fallback workflows engaged to ensure safe, uninterrupted clinical screening.",
+    "fb_mode": "FALLBACK MODE v1.2",
+    "fb_photo_section": "RASH PHOTO QUALITY INSUFFICIENT (BLURRY / LOW LIGHT)",
+    "fb_photo_step": "STEP 4: RASH PHOTO QUALITY INSUFFICIENT",
+    "fb_photo_intro": "The captured skin photo does not meet minimum clinical quality standards.",
+    "fb_demo_label": "Demonstration image — not this patient's photograph",
+    "fb_quality_title": "QUALITY CHECK FAILED:",
+    "fb_quality_sub": "BLURRY / LOW LIGHT DETECTED",
+    "fb_fail_1_title": "Excessive Motion Blur:",
+    "fb_fail_1_body": "Camera or arm moved during capture.",
+    "fb_fail_2_title": "Insufficient Lighting:",
+    "fb_fail_2_body": "Surface illumination below 250 lux.",
+    "fb_fail_3_title": "Poor Contrast:",
+    "fb_fail_3_body": "Unable to resolve lesion characteristics.",
+    "fb_photo_note": "The image cannot be assessed by the AI visual engine. You may retake the photo with better lighting and a steady arm, or continue directly to vitals without an image condition category.",
+    "fb_retake": "RETAKE PHOTO",
+    "fb_skip": "CONTINUE WITHOUT PHOTO CATEGORY",
+    "fb_skip_note": "Marks this photo DEFERRED / NOT ASSESSED. No rash condition is assigned.",
+    "fb_photo_deferred": "Photo assessment: DEFERRED / NOT ASSESSED",
+    "fb_analyzer_section": "POINT-OF-CARE ANALYZER OFFLINE — MANUAL VERIFIED ENTRY / DEFERRAL",
+    "fb_analyzer_title": "POINT-OF-CARE ANALYZER OFFLINE (HARDWARE DISCONNECTED)",
+    "fb_analyzer_intro": "Automatic multi-parameter blood analyzer connection is unavailable.",
+    "fb_conn_title": "CONNECTION STATUS: OFFLINE (Device: ATC-POC-401)",
+    "fb_conn_body": "The automated point-of-care analyzer is currently unresponsive or undergoing maintenance. Fallback data collection enabled.",
+    "fb_conn_demo": "Demonstration status. This screen does not contact an analyzer.",
+    "fb_manual_title": "MANUAL VERIFIED ENTRY",
+    "fb_manual_sub": "(AUTHORIZED STAFF ONLY)",
+    "fb_manual_body": "Enter results verified from standalone point-of-care test cartridge.",
+    "fb_rbs_label": "Random Blood Sugar (RBS)",
+    "fb_hb_label": "Hemoglobin (Hb)",
+    "fb_rbs_unit": "mg/dL",
+    "fb_hb_unit": "g/dL",
+    "fb_manual_note": "Requires manual reading entry by authorized clinic operator with staff ID.",
+    "fb_manual_button": "ENTER MANUAL RESULTS",
+    "fb_defer_title": "DEFER BLOOD TESTS & PROCEED WITH VITALS",
+    "fb_defer_body": "Skip Point-of-Care blood tests and proceed using connected, online vital signs (Blood Pressure, SpO2, Temperature).",
+    "fb_defer_badge": "RECOMMENDED FOR SELF-SERVICE",
+    "fb_defer_button": "DEFER BLOOD TESTS",
+    "fb_deferred": "DEFERRED",
+    "fb_rmp": "All deferred or manually entered values are permanently flagged in the report for Registered Medical Practitioner (RMP) review.",
+    "fb_cancel": "Cancel Session",
+    "fb_help": "Help / Call Operator",
+    "fb_emergency_label": "Emergency Alert:",
+    "fb_emergency_body": "For acute chest pain, shortness of breath, or emergency, press Emergency Call or dial 108.",
+    "fb_emergency_button": "Emergency Call",
+    "fb_proceed": "Continue to Screen 10  →",
+    "fb_proceed_note": "Opens the clinician review workspace. This visit's fallback choices stay on this session.",
+    "fb_dialog_title": "Authorized operator verification",
+    "fb_dialog_note": "No live staff directory is connected. This attestation is not a live login. Saved numbers are labelled MANUAL ENTRY, not device output.",
+    "fb_staff_label": "Staff ID",
+    "fb_attest": "I am an authorized clinic operator entering a cartridge reading.",
+    "fb_save": "Save manual results",
+    "fb_not_device": "Not a direct device output.",
+    "fb_manual_label": "MANUAL ENTRY",
+}
+
+
+CLINICIAN_KEY_CAPABILITIES = (
+    "Authenticated RMP review queue displaying urgency priority, full POC blood "
+    "panel (Hb, Lipid Profile, HbA1c, RBS) and vitals, side-by-side original rash "
+    "photo vs. AI assessment, and auditable clinician decision, prescription, and "
+    "referral sign-off."
+)
+
+CLINICIAN: dict[str, str] = {
+    "cp_portal": "CLINICIAN PORTAL | AI HEALTHCARE INTELLIGENCE",
+    "cp_ecosystem": "Any Time Clinic (ATC) Health ATM Ecosystem",
+    "cp_clinician": "Dr. Vinod Kumar Pentakota, RMP",
+    "cp_role": "Attending Physician • Hyderabad",
+    "cp_demo_account": "Demonstration clinician identity. No live RMP account is connected.",
+    "cp_tab_queue": "Review Queue (14 Active)",
+    "cp_tab_done": "Completed Cases",
+    "cp_tab_reports": "Patient Reports",
+    "cp_tab_poc": "Point-of-Care Diagnostics",
+    "cp_tab_audit": "Audit & Logs",
+    "cp_placeholder": "This clinician workspace is not built. Open Review Queue for the Screen 10 demonstration.",
+    "cp_queue_title": "REVIEW QUEUE (14 Cases)",
+    "cp_queue_note": "Demonstration queue. The five cards below are fictional cases, not a live census.",
+    "cp_filter_all": "All",
+    "cp_filter_urgent": "Urgent (3)",
+    "cp_filter_pending": "Pending (11)",
+    "cp_search": "Search Patient ID, Name...",
+    "cp_hidden": "The selected case is hidden by the current filter.",
+    "cp_select": "Select case",
+    "cp_demo_data": "DEMO DATA",
+    "cp_demo_status": "DEMO STATUS",
+    "cp_reported": "REPORTED SYMPTOMS",
+    "cp_vitals": "VITALS",
+    "cp_photo_title": "ORIGINAL KIOSK CAMERA PHOTO",
+    "cp_photo_demo": "Demonstration image — not a patient photograph",
+    "cp_photo_consent": "This visit's consented photograph. A capture time was not recorded by this portal.",
+    "cp_photo_line": "Captured 01 Dec 2026, 21:24 IST | Camera: Kiosk-Cam-02 | Arm position verified",
+    "cp_photo_line_note": "Demonstration capture line. Not a recorded camera event.",
+    "cp_ai_title": "AI VISUAL ASSESSMENT (PRELIMINARY ANALYSIS)",
+    "cp_ai_brand": "VINEXA™ AI Healthcare Intelligence",
+    "cp_ai_demo": "Demonstration reference content from the design page. Not a result for a real patient.",
+    "cp_ai_category": "Erythematous Contact Dermatitis (Probable)",
+    "cp_ai_confidence": "Confidence: 84%",
+    "cp_ai_findings_label": "FINDINGS",
+    "cp_ai_findings": "Localized erythematous papulovesicular lesion, defined border, no necrotic or vesicular clusters. Non-emergent routine dermatitis review suggested.",
+    "cp_ai_warning": "AI INTERPRETATION — NOT A DIAGNOSIS — REQUIRES RMP ADJUDICATION",
+    "cp_ai_none": "No AI assessment was generated for this demonstration case. No confidence score is assigned.",
+    "cp_decision_title": "CLINICIAN DECISION & PRESCRIPTION/REFERRAL CONTROLS",
+    "cp_choice_confirm": "Confirm Assessment (Contact Dermatitis)",
+    "cp_choice_adjust": "Adjust Diagnosis",
+    "cp_choice_specialist": "Request Specialist Review",
+    "cp_notes_label": "Clinical Notes & Prescription",
+    "cp_notes_note": "Sample text from the design page. This is not a prescription issued to a patient.",
+    "cp_sample_notes": "Rx: Apply topical Hydrocortisone 1% cream twice daily for 5 days. Calamine lotion as needed for pruritus. Oral Cetirizine 10mg once daily at night x 5 days if itching persists. Avoid scratching and known contact allergens. Review in 3–5 days if erythema spreads.",
+    "cp_referral_label": "Referral",
+    "cp_escalate": "ESCALATE TO TELECONSULTATION",
+    "cp_refer": "REFER TO SPECIALIST",
+    "cp_approve": "APPROVE, SIGN & ISSUE REPORT",
+    "cp_escalate_title": "Teleconsultation",
+    "cp_escalate_body": "Teleconsultation is not connected. No call was started.",
+    "cp_refer_title": "Refer to specialist",
+    "cp_refer_body": "Confirm to store this referral in this browser session. It is not sent.",
+    "cp_refer_confirm": "Confirm referral",
+    "cp_approve_title": "Approve, sign and issue report",
+    "cp_approve_body": "No authenticated RMP account is connected. Confirming stores a demonstration sign-off only. No report is signed or issued.",
+    "cp_approve_check": "I confirm this demonstration review. I understand no report will be signed or issued.",
+    "cp_approve_button": "Record demonstration sign-off",
+    "cp_close": "Close",
+    "cp_panel_title": "POINT-OF-CARE BLOOD PANEL",
+    "cp_panel_empty": "DEMO DATA — no point-of-care result was supplied for this demonstration case.",
+    "cp_audit_title": "COMPLIANCE & AUDIT TRAIL",
+    "cp_audit_note": "DEMONSTRATION AUDIT EVENTS. This is not an immutable or verified log.",
+    "cp_no_vitals": "DEMO DATA — no vital measurements were supplied for this demonstration case.",
+    "cp_no_symptoms": "No patient statement was supplied for this demonstration case.",
+    "cp_session_demo": "Demonstration session — not a live visit id",
+    "cp_next": "Continue to Screen 11  →",
+    "cp_next_note": "Opens the administration and audit dashboard.",
+}
+
+
+ADMIN_KEY_CAPABILITIES = (
+    "Real-time Health ATM hardware readiness across all 7 diagnostic modules, "
+    "p95 service latency monitoring, backup/restore drill verification, and a "
+    "cryptographically chained read-only audit trail of consent, device ingestion, "
+    "and clinical actions."
+)
+
+ADMIN: dict[str, str] = {
+    "ad_title": "ADMIN, OPERATIONS & AUDIT DASHBOARD",
+    "ad_network": "ANY TIME CLINIC (ATC) HEALTH NETWORK",
+    "ad_site": "Hyderabad Network (Oxygen Homes Node: ATC-HYD-01)",
+    "ad_role": "System Role: Admin / Auditor",
+    "ad_user": "Dr. Vinod Kumar Pentakota",
+    "ad_status": "ALL SERVICES NORMAL",
+    "ad_demo_status": "DEMO STATUS",
+    "ad_demo_data": "DEMO DATA",
+    "ad_account": "Demonstration admin identity. No live admin account or monitoring feed is connected.",
+    "ad_tab_overview": "Overview",
+    "ad_tab_devices": "Device Status",
+    "ad_tab_audit": "Audit Trail",
+    "ad_tab_latency": "Performance & Latency",
+    "ad_tab_backup": "Backup & Recovery",
+    "ad_tab_config": "System Config",
+    "ad_placeholder": "This admin workspace is not built. Open Overview for the Screen 11 demonstration.",
+    "ad_devices_title": "CONNECTED ATC HEALTH ATM DEVICE READINESS STATUS",
+    "ad_devices_note": "DEMO STATUS. No analyzer or camera is connected.",
+    "ad_ready": "ONLINE • READY (100%)",
+    "ad_perf_title": "SERVICE PERFORMANCE & INFRASTRUCTURE",
+    "ad_latency_title": "Real-Time Service Latency & Telemetry",
+    "ad_latency_note": "DEMO DATA. These times are not measured from a live service.",
+    "ad_backup_title": "Backup & Restore Verification",
+    "ad_backup_where": "Daily Encrypted Immutable Snapshots – AWS S3 (Mumbai) + On-Prem Local NAS.",
+    "ad_backup_last": "Last Backup: 01 Dec 2026, 21:00 IST.",
+    "ad_backup_integrity": "Backup Integrity: 100% Valid – Not Bit Rot.",
+    "ad_backup_drill": "Restore Drill Status: PASSED.",
+    "ad_backup_time": "Recovery Time: 14 minutes.",
+    "ad_backup_hash": "Verification Hash Matches.",
+    "ad_backup_note": "DEMO DATA. These values are not read from a backup service.",
+    "ad_audit_title": "IMMUTABLE SECURITY AUDIT TRAIL LOG – CRYPTOGRAPHICALLY CHAINED – READ-ONLY",
+    "ad_audit_note": "DEMONSTRATION AUDIT EVENTS. These rows are fictional. They are not cryptographically chained or verified.",
+    "ad_col_time": "Timestamp",
+    "ad_col_actor": "Actor",
+    "ad_col_event": "Event ID",
+    "ad_col_desc": "Event Description",
+    "ad_col_ip": "IP / Session",
+    "ad_col_hash": "Verification Hash",
+    "ad_version": "VINEXA Admin Console v1.0 — demonstration",
+    "ad_compliance": "Regulatory & Compliance Logging Enabled — demonstration label",
+    "ad_dpdp": "DPDP Act 2023 Compliant — demonstration label",
+    "ad_health": "System Health: DEMO STATUS",
+    "ad_errors": "Errors: 0 — demonstration count",
+    "ad_refresh": "Refresh: demonstration display, not a live poll",
+    "ad_export": "Export Logs (CSV/JSON)",
+    "ad_drill": "Trigger Manual Restore Drill",
+    "ad_export_title": "Export logs",
+    "ad_export_body": "No file was created. CSV and JSON export is not connected.",
+    "ad_drill_title": "Manual restore drill",
+    "ad_drill_body": "No restore drill was started. This control is a demonstration.",
+    "ad_close": "Close",
+    "ad_next": "Continue to Screen 12  →",
+    "ad_next_note": "Opens the RMP login page. This visit stays open.",
+}
+
+
+RMP_LOGIN_KEY_CAPABILITIES = (
+    "Provides federated OIDC Single Sign-On and Medical Council registration "
+    "verification for Registered Medical Practitioners, enforcing two-factor "
+    "authentication, role-based access control, and audit logging of all "
+    "authentication attempts."
+)
+
+RMP_LOGIN: dict[str, str] = {
+    "rm_portal": "CLINICIAN PORTAL • AI HEALTHCARE INTELLIGENCE",
+    "rm_ecosystem": "Any Time Clinic (ATC) Ecosystem",
+    "rm_headline": "Smarter Care Navigation. Verified Clinical Oversight.",
+    "rm_support": "The platform is described as connecting automated point-of-care diagnostics with Registered Medical Practitioners.",
+    "rm_secure_title": "Security & Compliance",
+    "rm_secure_1": "DPDP Act 2023 & Indian Telemedicine Guidelines Compliant.",
+    "rm_secure_2": "End-to-End Encrypted Patient Case Transfer (AES-256).",
+    "rm_secure_3": "Cryptographically Signed RMP Case Verifications.",
+    "rm_secure_4": "Multi-Factor Authentication (MFA) & National Council Verification.",
+    "rm_secure_note": "DEMONSTRATION. These protections are not active on this page.",
+    "rm_nodes": "Active Nodes: Hyderabad Network (Oxygen Homes Node • ATC-HYD-01)",
+    "rm_demo_status": "DEMO STATUS",
+    "rm_status": "System Status: Online – Nodes Functional",
+    "rm_version": "Version 1.2.4",
+    "rm_language_label": "Language",
+    "rm_language_note": "This selector does not change the kiosk language.",
+    "rm_title": "Registered Medical Practitioner (RMP) Login",
+    "rm_subtitle": "Secure authentication for authorized medical officers & RMPs.",
+    "rm_sso": "Log in with Hospital OIDC Single Sign-On (SSO)",
+    "rm_sso_title": "Hospital OIDC",
+    "rm_sso_body": "Hospital OIDC is not connected. No sign-in was started.",
+    "rm_divider": "OR CONTINUE WITH MEDICAL COUNCIL CREDENTIALS",
+    "rm_reg_label": "Medical Council Registration Number",
+    "rm_council_label": "Medical Council / State Council",
+    "rm_council_note": "Demonstration list. Not a live medical register.",
+    "rm_council_placeholder": "Select a council",
+    "rm_identity_label": "Official Email / RMP Username",
+    "rm_password_label": "Password",
+    "rm_show": "Show password",
+    "rm_hide": "Hide password",
+    "rm_forgot": "Forgot Password",
+    "rm_forgot_title": "Forgot password",
+    "rm_forgot_body": "No reset message was sent. Password reset is not connected.",
+    "rm_2fa_title": "Two-factor verification",
+    "rm_2fa_body": "A live sign-in would ask for a six-digit code sent to the registered mobile number and email. No code is sent from this page.",
+    "rm_keep": "Keep me logged in",
+    "rm_submit": "AUTHENTICATE & ACCESS PORTAL",
+    "rm_notice": "Unauthorized access is prohibited. A connected gateway would log authentication attempts. This page does not write an audit log.",
+    "rm_demo_signin": "DEMO SIGN-IN. No RMP identity was verified. No one-time code was sent. No portal session was opened.",
+    "rm_close": "Close",
+    "rm_footer": "VINEXA AI Healthcare Intelligence Platform • Clinician Authentication Gateway • Protected by OIDC, MFA, and RBAC standards.",
+    "rm_missing_reg": "Enter a Medical Council registration number.",
+    "rm_bad_reg": "Use 4 to 20 letters, numbers, or hyphens for the registration number.",
+    "rm_missing_council": "Choose a medical council.",
+    "rm_missing_identity": "Enter an official email or RMP username.",
+    "rm_bad_email": "Enter an email address with a name and a domain.",
+    "rm_short_identity": "Enter a username of at least 3 characters.",
+    "rm_missing_password": "Enter a password.",
+    "rm_short_password": "Use at least 8 characters for this demonstration password.",
+}
+
 
 def get_copy(language: str) -> dict[str, str | list[str]]:
-    """Return the sentences for the selected language, plus English Screens 03 through 08."""
+    """Return the sentences for the selected language, plus English Screens 03 through 12."""
     code = language if language in TEXT else "en"
     data: dict[str, str | list[str]] = dict(TEXT[code])
     data.update(CONSENT[code])
@@ -732,6 +1008,10 @@ def get_copy(language: str) -> dict[str, str | list[str]]:
     data.update(EXECUTION)
     data.update(SUMMARY)
     data.update(CLOSURE)
+    data.update(FALLBACK)
+    data.update(CLINICIAN)
+    data.update(ADMIN)
+    data.update(RMP_LOGIN)
     data["help_lines"] = HELP[code]
     data["emergency_lines"] = EMERGENCY[code]
     return data

@@ -2,6 +2,7 @@
 
 Opening this page clears the visit from browser memory. Nothing is sent,
 saved to a file, or notified. Return to Home opens Screen 01.
+Continue opens Screen 09, the unusable-photo and offline-device fallback.
 """
 
 from __future__ import annotations
@@ -10,10 +11,9 @@ import html
 from pathlib import Path
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 from components.copy import CLOSURE_KEY_CAPABILITIES
-from components.state import request_session_cancel
+from components.state import request_session_cancel, show_fallback
 
 LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "logo_mark.png"
 DOCTOR_PATH = Path(__file__).resolve().parent.parent / "assets" / "doctor_avatar.png"
@@ -120,7 +120,7 @@ def _render_cards(copy: dict[str, str | list[str]]) -> None:
 
 
 def _render_actions(copy: dict[str, str | list[str]]) -> None:
-    home_col, print_col = st.columns([1.2, 1])
+    home_col, next_col, print_col = st.columns([1.15, 1.2, 1])
     with home_col:
         if st.button(
             f":material/home: {copy['close_home']}",
@@ -135,15 +135,39 @@ def _render_actions(copy: dict[str, str | list[str]]) -> None:
             f"{_esc(copy['close_timer'])}<br>"
             f"<b>{_esc(copy['close_timer_honest'])}</b></p>"
         )
+    with next_col:
+        if st.button(
+            str(copy["close_next"]),
+            key="closure_next",
+            width="stretch",
+        ):
+            show_fallback()
+            st.rerun()
+        st.html(
+            f"<p class='vx-close-timer'>{_esc(copy['close_next_note'])}</p>"
+        )
     with print_col:
-        components.html(
-            "<button type='button' onclick='window.parent.print()' "
+        # The print control lives in an iframe, so it cannot change the page by
+        # itself. After the browser print window closes, it presses the hidden
+        # button below, and that button opens Screen 09.
+        st.iframe(
+            "<button type='button' onclick=\""
+            "var w=window.parent;var sent=false;"
+            "function go(){if(sent)return;sent=true;"
+            "w.removeEventListener('afterprint',go);"
+            "var b=w.document.querySelector('.st-key-closure_after_print button');"
+            "if(b)b.click();}"
+            "w.addEventListener('afterprint',go);w.print();\" "
             "style='width:100%;min-height:46px;border-radius:12px;"
             "border:1.5px solid #8AA4B8;background:#ffffff;color:#10233F;"
             "font-weight:700;cursor:pointer;'>"
             "Print Receipt / Summary</button>",
             height=56,
+            alt="Print receipt or summary",
         )
+        if st.button("Open Screen 09", key="closure_after_print"):
+            show_fallback()
+            st.rerun()
         st.html(f"<p class='vx-close-timer'>{_esc(copy['close_print_note'])}</p>")
 
 

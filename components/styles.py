@@ -1766,6 +1766,1054 @@ def inject_styles(font_step: int, language: str) -> None:
             min-height: 48px;
             font-weight: 800;
         }}
+        .st-key-closure_next button {{
+            background: #1E3454 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 12px !important;
+            min-height: 48px;
+            font-weight: 800;
+        }}
+        .st-key-closure_after_print {{
+            display: none !important;
+        }}
+        .st-key-fallback_header {{
+            background: #10233F;
+            border-radius: 14px;
+            padding: 0.75rem 0.9rem 0.45rem;
+            margin-bottom: 0.75rem;
+        }}
+        .st-key-fallback_header .vx-name,
+        .st-key-fallback_header .vx-fb-screen,
+        .st-key-fallback_header .vx-fb-meta,
+        .st-key-fallback_header .vx-fb-step {{
+            color: #ffffff;
+        }}
+        .st-key-fallback_header .vx-tag {{
+            color: #C5D4E4;
+        }}
+        .st-key-fallback_header img {{
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 4px;
+        }}
+        .vx-fb-screen {{
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            line-height: 1.3;
+            margin-top: 0.28rem;
+        }}
+        .vx-fb-meta {{
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.12rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: right;
+        }}
+        .vx-fb-steps {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.55rem;
+            list-style: none;
+            margin: 0.55rem 0 0.1rem;
+            padding: 0.45rem 0 0.15rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }}
+        .vx-fb-step {{
+            display: flex;
+            align-items: center;
+            gap: 0.28rem;
+            color: #9BB0C4;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }}
+        .vx-fb-step span {{
+            width: 1.15rem;
+            height: 1.15rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #8AA4B8;
+            font-size: 0.66rem;
+        }}
+        .vx-fb-step.is-done span {{
+            background: #12B981;
+            border-color: #12B981;
+            color: #ffffff;
+        }}
+        .vx-fb-step.is-current {{
+            color: #F6C56B;
+            border-bottom: 2px solid #F6A21C;
+        }}
+        .vx-fb-step.is-current span {{
+            background: #F6A21C;
+            border-color: #F6A21C;
+            color: #10233F;
+        }}
+        .vx-fb-banner {{
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #FFEECB;
+            border: 1px solid #F0D08A;
+            border-radius: 12px;
+            padding: 0.7rem 0.85rem;
+            margin-bottom: 0.85rem;
+        }}
+        .vx-fb-warn {{
+            width: 28px;
+            height: 28px;
+            flex: 0 0 auto;
+        }}
+        .vx-fb-banner-copy h2 {{
+            color: #8A5A12;
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            margin: 0 0 0.15rem;
+        }}
+        .vx-fb-banner-copy p {{
+            color: #6B4A16;
+            font-size: 0.82rem;
+            margin: 0;
+        }}
+        .vx-fb-mode {{
+            margin-left: auto;
+            flex: 0 0 auto;
+            background: #ffffff;
+            color: #8A5A12;
+            border: 1px solid #E6C27A;
+            border-radius: 999px;
+            padding: 0.28rem 0.65rem;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+        }}
+        .vx-fb-section {{
+            color: #10233F;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            margin: 0 0 0.45rem;
+        }}
+        .st-key-fallback_photo_card,
+        .st-key-fallback_analyzer_card {{
+            background: #ffffff;
+            border: 1px solid #D5E6F2;
+            border-top: 4px solid #10233F;
+            border-radius: 12px;
+            padding: 0.75rem 0.85rem 0.65rem;
+        }}
+        .vx-fb-card-title {{
+            color: #10233F;
+            font-size: 0.92rem;
+            font-weight: 800;
+            margin: 0 0 0.25rem;
+        }}
+        .vx-fb-intro,
+        .vx-fb-note {{
+            color: #1A3148;
+            font-size: 0.82rem;
+            margin: 0 0 0.55rem;
+        }}
+        .vx-fb-demo-label {{
+            color: #8A5A12;
+            background: #FFF8EC;
+            border-radius: 8px;
+            padding: 0.28rem 0.45rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin: 0.35rem 0 0;
+        }}
+        .vx-fb-quality {{
+            background: #FFF6E4;
+            border: 1px solid #F0D08A;
+            border-radius: 12px;
+            padding: 0.65rem 0.7rem;
+        }}
+        .vx-fb-quality h3 {{
+            color: #8A5A12;
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin: 0 0 0.4rem;
+        }}
+        .vx-fb-quality ul {{
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }}
+        .vx-fb-quality li {{
+            display: flex;
+            gap: 0.4rem;
+            color: #1A3148;
+            font-size: 0.75rem;
+            margin: 0.35rem 0;
+        }}
+        .vx-fb-x {{
+            color: #ffffff;
+            background: #DC2626;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            flex: 0 0 auto;
+            margin-top: 0.1rem;
+        }}
+        .vx-fb-fine {{
+            color: #5E7388;
+            font-size: 0.75rem;
+            margin: 0.25rem 0 0.45rem;
+        }}
+        .vx-fb-status {{
+            color: #8A5A12;
+            background: #FFF4D6;
+            border-radius: 8px;
+            padding: 0.35rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }}
+        .vx-fb-offline {{
+            display: flex;
+            gap: 0.65rem;
+            background: #FFF6E4;
+            border: 1px solid #F0D08A;
+            border-radius: 12px;
+            padding: 0.65rem 0.7rem;
+            margin-bottom: 0.7rem;
+        }}
+        .vx-fb-offline h3 {{
+            color: #8A5A12;
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin: 0 0 0.2rem;
+        }}
+        .vx-fb-offline p {{
+            color: #1A3148;
+            font-size: 0.78rem;
+            margin: 0.15rem 0;
+        }}
+        .vx-fb-plug {{
+            width: 28px;
+            height: 28px;
+            flex: 0 0 auto;
+        }}
+        .st-key-fallback_manual_card,
+        .st-key-fallback_defer_card {{
+            border: 1px solid #D5E6F2;
+            border-radius: 12px;
+            padding: 0.65rem 0.7rem 0.55rem;
+            margin-bottom: 0.35rem;
+        }}
+        .st-key-fallback_manual_card {{
+            background: #F3F9FE;
+        }}
+        .st-key-fallback_defer_card {{
+            background: #F4FBF6;
+            border-color: #B7E0C4;
+        }}
+        .vx-fb-option-title {{
+            color: #10233F;
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin: 0.25rem 0;
+        }}
+        .vx-fb-option-copy,
+        .vx-fb-sub {{
+            color: #1A3148;
+            font-size: 0.75rem;
+            margin: 0.15rem 0 0.35rem;
+        }}
+        .vx-fb-mini {{
+            width: 22px;
+            height: 22px;
+        }}
+        .vx-fb-recommend,
+        .vx-fb-deferred {{
+            display: inline-block;
+            border-radius: 999px;
+            padding: 0.12rem 0.45rem;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            margin: 0.15rem 0.25rem 0.15rem 0;
+        }}
+        .vx-fb-recommend {{
+            background: #E7F8EE;
+            color: #0E7A45;
+        }}
+        .vx-fb-deferred,
+        .vx-fb-saved b {{
+            background: #FFF4D6;
+            color: #8A5A12;
+        }}
+        .vx-fb-saved {{
+            color: #1A3148;
+            background: #FFF8EC;
+            border-radius: 8px;
+            padding: 0.45rem 0.5rem;
+            font-size: 0.75rem;
+            margin-top: 0.35rem;
+        }}
+        .vx-fb-saved b {{
+            border-radius: 999px;
+            padding: 0.08rem 0.4rem;
+        }}
+        .vx-fb-rmp {{
+            color: #5E7388;
+            font-size: 0.75rem;
+            margin: 0.55rem 0 0.15rem;
+        }}
+        .vx-fb-alert {{
+            color: #B45309;
+            font-size: 0.78rem;
+            margin: 0 0 0.35rem;
+        }}
+        .vx-fb-proceed-note,
+        .vx-fb-block {{
+            color: #5E7388;
+            font-size: 0.75rem;
+            margin: 0.3rem 0 0;
+        }}
+        .vx-fb-block {{
+            color: #8A5A12;
+            font-weight: 700;
+        }}
+        .st-key-fallback_retake button {{
+            background: #02B4D8 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 10px !important;
+            min-height: 46px;
+            font-weight: 800;
+        }}
+        .st-key-fallback_skip button,
+        .st-key-fallback_manual button {{
+            background: #1E3454 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 10px !important;
+            min-height: 46px;
+            font-weight: 800;
+        }}
+        .st-key-fallback_defer button,
+        .st-key-fallback_cancel button,
+        .st-key-fallback_help button,
+        .st-key-fallback_emergency button {{
+            background: #ffffff !important;
+            color: #10233F !important;
+            border: 1.5px solid #8AA4B8 !important;
+            border-radius: 10px !important;
+            min-height: 44px;
+            font-weight: 700;
+        }}
+        .st-key-fallback_proceed button {{
+            background: #1286C2 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 10px !important;
+            min-height: 48px;
+            font-weight: 800;
+        }}
+        .st-key-fallback_proceed button:disabled {{
+            background: #C5D0DA !important;
+            color: #ffffff !important;
+        }}
+        .st-key-cp_header {{
+            background: #10233F;
+            border-radius: 14px;
+            padding: 0.75rem 0.95rem 0.55rem;
+            margin-bottom: 0.65rem;
+        }}
+        .st-key-cp_header .vx-cp-name {{
+            color: #ffffff;
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            line-height: 1;
+        }}
+        .st-key-cp_header .vx-cp-tag {{
+            color: #C5D4E4;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            margin-top: 0.22rem;
+        }}
+        .vx-cp-person {{
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            gap: 0.55rem;
+            text-align: right;
+            color: #ffffff;
+        }}
+        .vx-cp-bell {{
+            width: 22px;
+            height: 22px;
+            flex: 0 0 22px;
+            margin-top: 0.15rem;
+        }}
+        .vx-cp-person b,
+        .vx-cp-person span {{
+            display: block;
+        }}
+        .vx-cp-person span {{
+            color: #D5E2EE;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }}
+        .st-key-cp_tabbar {{
+            background: #F7FAFC;
+            border: 1px solid #E2EAF1;
+            border-radius: 12px;
+            padding: 0.15rem 0.25rem 0;
+            margin: 0 0 0.8rem;
+        }}
+        .st-key-cp_tabbar button {{
+            background: transparent !important;
+            color: #5E7388 !important;
+            border: none !important;
+            border-bottom: 3px solid transparent !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            min-height: 44px;
+            font-weight: 700;
+        }}
+        .st-key-cp_tabbar button[data-testid="stBaseButton-primary"] {{
+            color: #10233F !important;
+            border-bottom-color: #1B8FD0 !important;
+        }}
+        .st-key-cp_filters button {{
+            border-radius: 999px !important;
+            min-height: 34px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }}
+        .st-key-cp_filters button[data-testid="stBaseButton-secondary"] {{
+            background: #ffffff !important;
+            color: #10233F !important;
+            border: 1px solid #C5D4E4 !important;
+        }}
+        .st-key-cp_filters button[data-testid="stBaseButton-primary"] {{
+            background: #10233F !important;
+            color: #ffffff !important;
+            border: none !important;
+        }}
+        [class*="st-key-cp_card_"] {{
+            border: 1px solid #D7E4EE;
+            border-left: 4px solid #8AA4B8;
+            border-radius: 12px;
+            margin-top: 0.45rem;
+            background: #ffffff;
+            overflow: hidden;
+        }}
+        [class*="st-key-cp_card_urgent"] {{ border-left-color: #D64545; }}
+        [class*="st-key-cp_card_medium"] {{ border-left-color: #E0A100; }}
+        [class*="st-key-cp_card_routine"] {{ border-left-color: #1AA36A; }}
+        [class*="st-key-cp_card_"][class*="_on"] {{
+            border-color: #1B8FD0;
+            box-shadow: 0 0 0 1px #1B8FD0;
+            background: #F3F9FE;
+        }}
+        [class*="st-key-cp_open_"] button,
+        [class*="st-key-cp_open_"] button p {{
+            background: transparent !important;
+            color: #10233F !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            text-align: left !important;
+            white-space: pre-line !important;
+            justify-content: flex-start !important;
+            font-weight: 650;
+            line-height: 1.35;
+            min-height: 0;
+        }}
+        [class*="st-key-cp_open_"] button {{
+            padding: 0.55rem 0.7rem !important;
+            width: 100%;
+        }}
+        .vx-cp-queue-title,
+        .vx-cp-review h2,
+        .vx-cp-panel-head h2,
+        .vx-cp-audit h2,
+        .vx-cp-sub {{
+            color: #10233F;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            margin: 0.15rem 0 0.35rem;
+        }}
+        .vx-cp-note {{
+            color: #5E7388;
+            font-size: 0.75rem;
+            margin: 0 0 0.45rem;
+        }}
+        .vx-cp-person b,
+        .vx-cp-person span {{
+            display: block;
+        }}
+        .vx-cp-person span {{
+            color: #D5E2EE;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }}
+        .vx-cp-review,
+        .vx-cp-ai,
+        .vx-cp-lab,
+        .vx-cp-audit {{
+            border: 1px solid #D7E4EE;
+            border-radius: 12px;
+            padding: 0.7rem 0.8rem;
+            margin-bottom: 0.55rem;
+            background: #ffffff;
+        }}
+        .vx-cp-review-top {{
+            display: flex;
+            justify-content: space-between;
+            gap: 0.6rem;
+        }}
+        .vx-cp-review-top span,
+        .vx-cp-review p,
+        .vx-cp-review blockquote {{
+            color: #1A3148;
+            font-size: 0.78rem;
+        }}
+        .vx-cp-review h3 {{
+            color: #10233F;
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            margin: 0.45rem 0 0.2rem;
+        }}
+        .vx-cp-review h3 b,
+        .vx-cp-lab h3 b,
+        .vx-cp-panel-head b {{
+            background: #E8F7EE;
+            color: #067647;
+            border-radius: 999px;
+            padding: 0.08rem 0.4rem;
+            font-size: 0.66rem;
+            margin-left: 0.3rem;
+        }}
+        .vx-cp-review blockquote {{
+            margin: 0;
+            border-left: 3px solid #8AA4B8;
+            padding-left: 0.55rem;
+        }}
+        .vx-cp-ai {{
+            background: #F3FBFE;
+        }}
+        .vx-cp-ai-brand {{
+            background: #E5F6FB;
+            color: #0C6E8A;
+            border-radius: 8px;
+            padding: 0.35rem 0.5rem;
+            font-weight: 800;
+            font-size: 0.78rem;
+        }}
+        .vx-cp-bar {{
+            height: 8px;
+            background: #D7E6F0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 0.25rem 0 0.45rem;
+        }}
+        .vx-cp-bar span {{
+            display: block;
+            height: 100%;
+            background: #1B8FD0;
+        }}
+        .vx-cp-warn {{
+            background: #FFF4D6;
+            color: #8A5A12;
+            border-radius: 8px;
+            padding: 0.4rem 0.5rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }}
+        .vx-cp-panel-head {{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem;
+        }}
+        .vx-cp-lab h3 {{
+            color: #10233F;
+            font-size: 0.75rem;
+            margin: 0 0 0.25rem;
+        }}
+        .vx-cp-lab strong,
+        .vx-cp-lab span,
+        .vx-cp-lab small {{
+            display: block;
+            color: #1A3148;
+            font-size: 0.78rem;
+        }}
+        .vx-cp-lab small {{
+            color: #5E7388;
+            margin-top: 0.3rem;
+        }}
+        .vx-cp-audit li {{
+            display: flex;
+            align-items: flex-start;
+            gap: 0.45rem;
+            color: #3E5870;
+            font-size: 0.74rem;
+            margin: 0.28rem 0;
+        }}
+        .st-key-cp_header [data-testid="stIconMaterial"],
+        .st-key-cp_header .material-symbols-rounded {{
+            color: #ffffff;
+            font-size: 22px;
+        }}
+        .st-key-cp_audit [data-testid="stIconMaterial"],
+        .st-key-cp_audit .material-symbols-rounded {{
+            color: #1B8FD0;
+            font-size: 16px;
+            vertical-align: text-bottom;
+        }}
+        .vx-cp-audit ol {{
+            list-style: none;
+            margin: 0.2rem 0 0;
+            padding: 0;
+        }}
+        .st-key-cp_escalate button {{
+            background: #ffffff !important;
+            color: #10233F !important;
+            border: 1.5px solid #8AA4B8 !important;
+            border-radius: 10px !important;
+            min-height: 48px;
+            font-weight: 800;
+        }}
+        .st-key-cp_refer button {{
+            background: #1E3454 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 10px !important;
+            min-height: 48px;
+            font-weight: 800;
+        }}
+        .st-key-cp_approve button,
+        .st-key-cp_next button {{
+            background: #1286C2 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 10px !important;
+            min-height: 48px;
+            font-weight: 800;
+        }}
+        .st-key-ad_header {{
+            background: #10233F;
+            border-radius: 14px;
+            padding: 0.75rem 0.95rem 0.6rem;
+            margin-bottom: 0.65rem;
+        }}
+        .vx-ad-name {{
+            color: #ffffff;
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            line-height: 1;
+        }}
+        .st-key-ad_header .vx-ad-tag,
+        .vx-ad-person span {{
+            color: #D5E2EE;
+            font-size: 0.72rem;
+            font-weight: 600;
+            line-height: 1.35;
+        }}
+        .vx-ad-person b,
+        .vx-ad-person span {{
+            display: block;
+        }}
+        .vx-ad-person {{
+            text-align: right;
+        }}
+        .vx-ad-person b {{
+            color: #ffffff;
+            margin-top: 0.35rem;
+        }}
+        .vx-ad-pill {{
+            display: inline-block !important;
+            background: #0E7A45;
+            color: #ffffff !important;
+            border-radius: 999px;
+            padding: 0.18rem 0.55rem;
+            font-size: 0.68rem !important;
+            font-weight: 800;
+            margin-left: 0.35rem;
+        }}
+        .vx-ad-demo {{
+            display: inline-block !important;
+            color: #B7F0CF !important;
+            font-size: 0.68rem !important;
+            font-weight: 800;
+            margin-left: 0.35rem;
+        }}
+        .st-key-ad_tabbar {{
+            background: #F7FAFC;
+            border: 1px solid #E2EAF1;
+            border-radius: 12px;
+            padding: 0.15rem 0.2rem 0;
+            margin: 0 0 0.75rem;
+        }}
+        .st-key-ad_tabbar button {{
+            background: transparent !important;
+            color: #5E7388 !important;
+            border: none !important;
+            border-bottom: 3px solid transparent !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            min-height: 42px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            white-space: normal !important;
+        }}
+        .st-key-ad_tabbar button[data-testid="stBaseButton-primary"] {{
+            color: #10233F !important;
+            border-bottom-color: #1B8FD0 !important;
+        }}
+        .vx-ad-section {{
+            background: #10233F;
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 0.42rem 0.7rem;
+            margin: 0.15rem 0 0.4rem;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }}
+        .vx-ad-note {{
+            color: #5E7388;
+            font-size: 0.72rem;
+            margin: 0 0 0.4rem;
+        }}
+        [class*="st-key-ad_kpi_"] {{
+            background: #ffffff;
+            border: 1px solid #D7E4EE;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(16, 42, 67, 0.06);
+            min-height: 148px;
+        }}
+        .vx-ad-kpi b {{
+            display: block;
+            color: #10233F;
+            font-size: 1.35rem;
+            line-height: 1.1;
+        }}
+        .vx-ad-kpi em {{
+            color: #0E7A45;
+            font-style: normal;
+            font-size: 0.66rem;
+            font-weight: 800;
+        }}
+        .vx-ad-kpi strong,
+        .vx-ad-kpi span {{
+            display: block;
+            color: #3E5870;
+            font-size: 0.74rem;
+            font-weight: 650;
+        }}
+        .vx-ad-spark {{
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 28px;
+            margin-top: 0.45rem;
+        }}
+        .vx-ad-spark i {{
+            display: block;
+            flex: 1;
+            background: #1B8FD0;
+            border-radius: 2px 2px 0 0;
+            min-height: 4px;
+        }}
+        [class*="st-key-ad_dev_"] {{
+            background: #ffffff;
+            border: 1px solid #D7E4EE;
+            border-left: 4px solid #0E7A45;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(16, 42, 67, 0.05);
+            padding: 0.35rem 0.45rem;
+            margin-bottom: 0.4rem;
+        }}
+        [class*="st-key-ad_dev_"] .stMarkdown p {{
+            color: #0E7A45;
+            margin: 0;
+        }}
+        .vx-ad-device b,
+        .vx-ad-device span,
+        .vx-ad-device em {{
+            display: block;
+        }}
+        .vx-ad-device b {{
+            color: #10233F;
+            font-size: 0.78rem;
+        }}
+        .vx-ad-device span,
+        .vx-ad-device em {{
+            color: #5E7388;
+            font-size: 0.7rem;
+            font-style: normal;
+        }}
+        .vx-ad-ready {{
+            color: #0E7A45 !important;
+            font-weight: 800;
+        }}
+        .vx-ad-card {{
+            background: #F7FAFC;
+            border: 1px solid #D7E4EE;
+            border-radius: 12px;
+            padding: 0.65rem 0.75rem;
+            margin-bottom: 0.55rem;
+        }}
+        .vx-ad-card h3 {{
+            color: #10233F;
+            font-size: 0.82rem;
+            margin: 0 0 0.25rem;
+        }}
+        .vx-ad-card p,
+        .vx-ad-backup span {{
+            color: #3E5870;
+            font-size: 0.74rem;
+            margin: 0.15rem 0;
+        }}
+        .vx-ad-backup span {{
+            display: block;
+        }}
+        .vx-ad-bars {{
+            list-style: none;
+            margin: 0.35rem 0 0;
+            padding: 0;
+        }}
+        .vx-ad-bars li {{
+            margin: 0.4rem 0;
+        }}
+        .vx-ad-bars span {{
+            display: block;
+            color: #1A3148;
+            font-size: 0.72rem;
+            margin-bottom: 0.18rem;
+        }}
+        .vx-ad-bars i {{
+            display: block;
+            height: 8px;
+            background: #1B8FD0;
+            border-radius: 999px;
+            max-width: 100%;
+        }}
+        .vx-ad-audit table {{
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.7rem;
+            pointer-events: none;
+        }}
+        .vx-ad-audit th {{
+            text-align: left;
+            color: #ffffff;
+            background: #10233F;
+            padding: 0.35rem 0.4rem;
+        }}
+        .vx-ad-audit td {{
+            color: #1A3148;
+            background: #F7FAFC;
+            border-bottom: 1px solid #E2EAF1;
+            padding: 0.32rem 0.4rem;
+            vertical-align: top;
+        }}
+        .vx-ad-audit p {{
+            color: #5E7388;
+            font-size: 0.72rem;
+            margin: 0.15rem 0 0.45rem;
+        }}
+        .vx-ad-foot {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.9rem;
+            border-top: 1px solid #E2EAF1;
+            margin-top: 0.4rem;
+            padding-top: 0.55rem;
+        }}
+        .vx-ad-foot span {{
+            color: #5E7388;
+            font-size: 0.7rem;
+            font-weight: 650;
+        }}
+        .st-key-ad_export button,
+        .st-key-ad_drill button {{
+            background: #ffffff !important;
+            color: #10233F !important;
+            border: 1.5px solid #8AA4B8 !important;
+            border-radius: 10px !important;
+            min-height: 42px;
+            font-weight: 800;
+        }}
+        .st-key-ad_next button {{
+            background: #1286C2 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 10px !important;
+            min-height: 48px;
+            font-weight: 800;
+        }}
+        .st-key-rm_brand {{
+            background-color: #10233F;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 28px 28px;
+            border-radius: 16px;
+            padding: 1rem 1rem 0.8rem;
+            min-height: 100%;
+        }}
+        .vx-rm-name {{
+            color: #ffffff;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            line-height: 1;
+        }}
+        .vx-rm-kicker,
+        .vx-rm-brand p,
+        .vx-rm-list li {{
+            color: #D5E2EE;
+            font-size: 0.78rem;
+            line-height: 1.4;
+        }}
+        .vx-rm-brand h2 {{
+            color: #ffffff;
+            font-size: 1.35rem;
+            line-height: 1.25;
+            margin: 0.8rem 0 0.4rem;
+        }}
+        .vx-rm-card {{
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 0.7rem 0.8rem;
+            margin-top: 0.8rem;
+        }}
+        .vx-rm-card h3 {{
+            color: #ffffff;
+            font-size: 0.82rem;
+            margin: 0 0 0.35rem;
+        }}
+        .vx-rm-list {{
+            margin: 0;
+            padding-left: 1rem;
+        }}
+        .vx-rm-card em,
+        .vx-rm-nodes em {{
+            color: #B7F0CF;
+            font-style: normal;
+            font-size: 0.68rem;
+            font-weight: 800;
+        }}
+        .vx-rm-nodes {{
+            color: #D5E2EE;
+            font-size: 0.75rem;
+            margin: 0.8rem 0 0.2rem;
+        }}
+        .st-key-rm_gate {{
+            background: #ffffff;
+            border: 1px solid #D7E4EE;
+            border-radius: 16px;
+            padding: 0.85rem 0.9rem 0.7rem;
+            box-shadow: 0 4px 14px rgba(16, 42, 67, 0.05);
+        }}
+        .vx-rm-status b {{
+            color: #0E7A45;
+            font-size: 0.72rem;
+        }}
+        .vx-rm-status span,
+        .vx-rm-version {{
+            color: #5E7388;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }}
+        .vx-rm-gate h2 {{
+            color: #10233F;
+            font-size: 1.2rem;
+            margin: 0.4rem 0 0.2rem;
+        }}
+        .vx-rm-sub,
+        .vx-rm-fine {{
+            color: #5E7388;
+            font-size: 0.78rem;
+            margin: 0 0 0.55rem;
+        }}
+        .vx-rm-divider {{
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #8AA0B4;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            margin: 0.7rem 0;
+        }}
+        .vx-rm-divider i {{
+            flex: 1;
+            height: 1px;
+            background: #D7E4EE;
+        }}
+        .vx-rm-2fa {{
+            background: #F4FAFC;
+            border: 1px solid #D5E6F2;
+            border-radius: 12px;
+            padding: 0.6rem 0.7rem;
+            margin: 0.35rem 0 0.5rem;
+        }}
+        .vx-rm-2fa b {{
+            display: block;
+            color: #10233F;
+            font-size: 0.78rem;
+        }}
+        .vx-rm-2fa span,
+        .vx-rm-result {{
+            color: #3E5870;
+            font-size: 0.74rem;
+        }}
+        .vx-rm-result {{
+            display: block;
+            background: #F3FBF6;
+            border: 1px solid #B7E4C7;
+            border-radius: 10px;
+            padding: 0.55rem 0.7rem;
+            margin: 0.45rem 0;
+        }}
+        .vx-rm-foot {{
+            color: #5E7388;
+            font-size: 0.72rem;
+            margin: 0.8rem 0 0.2rem;
+        }}
+        .st-key-rm_sso button,
+        .st-key-rm_submit button {{
+            background: #1286C2 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 10px !important;
+            min-height: 46px;
+            font-weight: 800;
+        }}
+        .st-key-rm_toggle_password button,
+        .st-key-rm_forgot button {{
+            background: transparent !important;
+            color: #1B8FD0 !important;
+            border: none !important;
+            box-shadow: none !important;
+            min-height: 32px;
+            font-weight: 700;
+            text-align: left !important;
+            justify-content: flex-start !important;
+        }}
         </style>
         """
     )

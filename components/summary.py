@@ -11,7 +11,6 @@ import io
 from pathlib import Path
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 from components.copy import SUMMARY_KEY_CAPABILITIES
 from components.state import show_closure, show_execution
@@ -199,13 +198,14 @@ def _render_bottom(copy: dict[str, str | list[str]]) -> None:
     )
     print_col, qr_col, finish_col, back_col = st.columns(4)
     with print_col:
-        components.html(
+        st.iframe(
             "<button type='button' onclick='window.parent.print()' "
             "style='width:100%;min-height:46px;border-radius:12px;"
             "border:1.5px solid #8AA4B8;background:#ffffff;color:#10233F;"
             "font-weight:700;cursor:pointer;'>"
             "PRINT HEALTH REPORT</button>",
             height=56,
+            alt="Print health report",
         )
         st.html(f"<p class='vx-sum-fine'>{_esc(copy['sum_print_note'])}</p>")
     with qr_col:
