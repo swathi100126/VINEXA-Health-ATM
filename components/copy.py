@@ -245,10 +245,157 @@ EMERGENCY: dict[str, list[str]] = {
 }
 
 
+CONSENT: dict[str, dict[str, str | list[str]]] = {
+    "en": {
+        "consent_intro": "Please review our data protection practices and provide your consent to begin your health check.",
+        "consent_card_title": "Plain-Language Privacy Notice",
+        "consent_card_subtitle": "How we protect and use your information (DPDP Act 2023)",
+        "consent_points": [
+            "Why we collect it: to guide this checkup and prepare information for a Registered Medical Practitioner (RMP).",
+            "What is needed: symptoms you report and vital measurements for this visit. A rash photo is included only if you give separate permission.",
+            "Protection: health information for this checkup is encrypted. It is not shared for commercial use.",
+            "RMP review: clinical evaluation and medical decisions require review by a Registered Medical Practitioner (RMP).",
+            "Photography: rash photography is optional and needs its own permission. The camera stays off unless you authorize it.",
+            "Session reset: information kept for this kiosk visit is cleared when the session is completed, times out, or is cancelled.",
+            "Your choice: you can withhold consent, or withdraw it before the checkup is completed.",
+        ],
+        "consent_auth_heading": "Explicit consent and authorizations",
+        "consent_required_label": "Clinical data processing consent (required). I understand this notice and consent to processing the symptoms I report and the vital measurements from this checkup for RMP review.",
+        "consent_photo_label": "Clinical rash and skin photography consent (optional). I explicitly authorize a close-up photo for RMP review. If I leave this unselected, the camera stays off.",
+        "consent_notice": "VINEXA supports care navigation. It does not replace a qualified doctor. For a medical emergency, call 108.",
+        "consent_status_title": "Consent status",
+        "status_need": "Mandatory consent is required before you can continue.",
+        "status_no_photo": "Privacy consent is recorded for this visit. Rash photography is not authorized. The camera stays off.",
+        "status_photo": "Privacy consent is recorded for this visit. Rash photography is authorized for a later step. The camera is not turned on here.",
+        "consent_back": "Back",
+        "consent_continue": "Agree and Continue",
+        "screen3_title": "Screen 03 is not built yet",
+        "screen3_body": "Your consent choice is saved only for this visit. The next screen will be added after you approve it.",
+        "screen3_back": "Back to consent",
+    },
+    "te": {
+        "consent_intro": "మీ ఆరోగ్య తనిఖీ ప్రారంభించే ముందు డేటా రక్షణ వివరాలను చదివి మీ సమ్మతిని ఇవ్వండి.",
+        "consent_card_title": "సరళమైన గోప్యతా నోటీసు",
+        "consent_card_subtitle": "మీ సమాచారాన్ని మేము ఎలా ఉపయోగిస్తాము (DPDP చట్టం 2023)",
+        "consent_points": [
+            "ఎందుకు: ఈ తనిఖీకి మార్గదర్శనం ఇవ్వడానికి మరియు నమోదిత వైద్య అభ్యాసకుడి (RMP) సమీక్షకు సమాచారం సిద్ధం చేయడానికి.",
+            "ఏమి కావాలి: మీరు చెప్పే లక్షణాలు మరియు ఈ సందర్శన వైటల్స్. దద్దురు ఫోటో మీరు వేరే అనుమతి ఇస్తేనే చేర్చబడుతుంది.",
+            "రక్షణ: ఈ తనిఖీ ఆరోగ్య సమాచారం ఎన్‌క్రిప్ట్ చేయబడుతుంది. వాణిజ్య వినియోగానికి పంచబడదు.",
+            "RMP సమీక్ష: వైద్య మూల్యాంకనం మరియు వైద్య నిర్ణయాలకు RMP సమీక్ష అవసరం.",
+            "ఫోటోగ్రఫీ: దద్దురు ఫోటో ఐచ్ఛికం. దానికి వేరే అనుమతి కావాలి. మీరు అనుమతించకపోతే కెమెరా ఆఫ్‌లోనే ఉంటుంది.",
+            "సెషన్ ముగింపు: ఈ కియోస్క్ సందర్శన సమాచారం సెషన్ పూర్తి, గడువు ముగింపు లేదా రద్దు అయినప్పుడు తొలగించబడుతుంది.",
+            "మీ ఎంపిక: మీరు సమ్మతి ఇవ్వకపోవచ్చు లేదా తనిఖీ పూర్తికాకముందే ఉపసంహరించవచ్చు.",
+        ],
+        "consent_auth_heading": "స్పష్టమైన సమ్మతి మరియు అనుమతులు",
+        "consent_required_label": "వైద్య డేటా ప్రాసెసింగ్ సమ్మతి (తప్పనిసరి). నేను ఈ నోటీసు అర్థం చేసుకున్నాను. నేను చెప్పే లక్షణాలు మరియు ఈ తనిఖీ వైటల్స్‌ను RMP సమీక్ష కోసం ప్రాసెస్ చేయడానికి సమ్మతిస్తున్నాను.",
+        "consent_photo_label": "దద్దురు మరియు చర్మ ఫోటో సమ్మతి (ఐచ్ఛికం). RMP సమీక్ష కోసం క్లోజప్ ఫోటోకు నేను స్పష్టంగా అనుమతిస్తున్నాను. దీన్ని ఎంచుకోకపోతే కెమెరా ఆఫ్‌లోనే ఉంటుంది.",
+        "consent_notice": "VINEXA సంరక్షణ మార్గదర్శనానికి తోడ్పడుతుంది. ఇది అర్హత కలిగిన వైద్యుడి స్థానం కాదు. వైద్య అత్యవసరానికి 108కి కాల్ చేయండి.",
+        "consent_status_title": "సమ్మతి స్థితి",
+        "status_need": "కొనసాగడానికి తప్పనిసరి సమ్మతి అవసరం.",
+        "status_no_photo": "ఈ సందర్శనకు గోప్యతా సమ్మతి నమోదైంది. దద్దురు ఫోటో అనుమతి లేదు. కెమెరా ఆఫ్‌లో ఉంది.",
+        "status_photo": "ఈ సందర్శనకు గోప్యతా సమ్మతి నమోదైంది. దద్దురు ఫోటో తర్వాతి దశకు అనుమతించబడింది. ఈ స్క్రీన్‌లో కెమెరా ఆన్ కాదు.",
+        "consent_back": "వెనక్కి",
+        "consent_continue": "అంగీకరించి కొనసాగండి",
+        "screen3_title": "స్క్రీన్ 03 ఇంకా తయారు కాలేదు",
+        "screen3_body": "మీ సమ్మతి ఈ సందర్శనకు మాత్రమే భద్రంగా ఉంది. తదుపరి స్క్రీన్ మీరు ఆమోదించిన తర్వాత చేర్చబడుతుంది.",
+        "screen3_back": "సమ్మతికి వెనక్కి",
+    },
+    "hi": {
+        "consent_intro": "अपनी स्वास्थ्य जाँच शुरू करने से पहले डेटा सुरक्षा जानकारी पढ़ें और अपनी सहमति दें।",
+        "consent_card_title": "सरल गोपनीयता सूचना",
+        "consent_card_subtitle": "हम आपकी जानकारी कैसे सुरक्षित रखते और उपयोग करते हैं (DPDP अधिनियम 2023)",
+        "consent_points": [
+            "क्यों: इस जाँच का मार्गदर्शन करने और पंजीकृत चिकित्सक (RMP) की समीक्षा के लिए जानकारी तैयार करने हेतु।",
+            "क्या आवश्यक है: आपके बताए लक्षण और इस मुलाकात के वाइटल्स। चकत्ते की फोटो केवल अलग अनुमति पर शामिल होती है।",
+            "सुरक्षा: इस जाँच की स्वास्थ्य जानकारी एन्क्रिप्ट की जाती है। इसे व्यावसायिक उपयोग के लिए साझा नहीं किया जाता।",
+            "RMP समीक्षा: चिकित्सीय मूल्यांकन और चिकित्सा निर्णयों के लिए RMP की समीक्षा आवश्यक है।",
+            "फोटोग्राफी: चकत्ते की फोटो वैकल्पिक है और इसके लिए अलग अनुमति चाहिए। अनुमति न होने पर कैमरा बंद रहता है।",
+            "सत्र समाप्ति: इस कियोस्क मुलाकात की जानकारी सत्र पूरा होने, समय समाप्त होने या रद्द होने पर मिटा दी जाती है।",
+            "आपकी पसंद: आप सहमति रोक सकते हैं, या जाँच पूरी होने से पहले वापस ले सकते हैं।",
+        ],
+        "consent_auth_heading": "स्पष्ट सहमति और अनुमतियाँ",
+        "consent_required_label": "नैदानिक डेटा प्रोसेसिंग सहमति (अनिवार्य)। मैंने यह सूचना समझ ली है। मैं अपने बताए लक्षणों और इस जाँच के वाइटल्स को RMP समीक्षा के लिए प्रोसेस करने की सहमति देता/देती हूँ।",
+        "consent_photo_label": "चकत्ते और त्वचा की फोटो सहमति (वैकल्पिक)। मैं RMP समीक्षा के लिए क्लोज़-अप फोटो की स्पष्ट अनुमति देता/देती हूँ। इसे न चुनने पर कैमरा बंद रहता है।",
+        "consent_notice": "VINEXA देखभाल मार्गदर्शन में सहायता करता है। यह योग्य डॉक्टर का स्थान नहीं लेता। चिकित्सा आपात स्थिति में 108 पर कॉल करें।",
+        "consent_status_title": "सहमति स्थिति",
+        "status_need": "आगे बढ़ने से पहले अनिवार्य सहमति आवश्यक है।",
+        "status_no_photo": "इस मुलाकात के लिए गोपनीयता सहमति दर्ज है। चकत्ते की फोटो की अनुमति नहीं है। कैमरा बंद है।",
+        "status_photo": "इस मुलाकात के लिए गोपनीयता सहमति दर्ज है। चकत्ते की फोटो बाद के चरण के लिए अधिकृत है। इस स्क्रीन पर कैमरा चालू नहीं होता।",
+        "consent_back": "वापस",
+        "consent_continue": "सहमत होकर आगे बढ़ें",
+        "screen3_title": "स्क्रीन 03 अभी नहीं बनी है",
+        "screen3_body": "आपकी सहमति केवल इस मुलाकात के लिए सहेजी गई है। अगली स्क्रीन आपके अनुमोदन के बाद जोड़ी जाएगी।",
+        "screen3_back": "सहमति पर वापस",
+    },
+    "ta": {
+        "consent_intro": "உங்கள் சுகாதார பரிசோதனையைத் தொடங்கும் முன் தரவு பாதுகாப்பு விவரங்களைப் படித்து உங்கள் ஒப்புதலை அளியுங்கள்.",
+        "consent_card_title": "எளிய தனியுரிமை அறிவிப்பு",
+        "consent_card_subtitle": "உங்கள் தகவலை நாங்கள் எப்படிப் பாதுகாத்துப் பயன்படுத்துகிறோம் (DPDP சட்டம் 2023)",
+        "consent_points": [
+            "ஏன்: இந்தப் பரிசோதனைக்கு வழிகாட்டவும், பதிவுசெய்யப்பட்ட மருத்துவர் (RMP) ஆய்வுக்குத் தகவல் தயாரிக்கவும்.",
+            "என்ன தேவை: நீங்கள் கூறும் அறிகுறிகளும் இந்த வருகையின் உயிர் அறிகுறிகளும். தடிப்பு புகைப்படம் தனி அனுமதி இருந்தால் மட்டுமே சேர்க்கப்படும்.",
+            "பாதுகாப்பு: இந்தப் பரிசோதனையின் சுகாதாரத் தகவல் மறைகுறியாக்கப்படும். வணிகப் பயன்பாட்டுக்குப் பகிரப்படாது.",
+            "RMP ஆய்வு: மருத்துவ மதிப்பீடு மற்றும் மருத்துவ முடிவுகளுக்கு RMP ஆய்வு தேவை.",
+            "புகைப்படம்: தடிப்பு புகைப்படம் விருப்பத் தேர்வு. அதற்குத் தனி அனுமதி வேண்டும். அனுமதி இல்லையென்றால் கேமரா அணைந்தே இருக்கும்.",
+            "அமர்வு முடிவு: இந்தக் கியாஸ்க் வருகையின் தகவல் அமர்வு முடிவு, நேர முடிவு அல்லது ரத்து ஆகும்போது அழிக்கப்படும்.",
+            "உங்கள் தேர்வு: ஒப்புதலைத் தவிர்க்கலாம், அல்லது பரிசோதனை முடியும் முன் திரும்பப் பெறலாம்.",
+        ],
+        "consent_auth_heading": "தெளிவான ஒப்புதல் மற்றும் அனுமதிகள்",
+        "consent_required_label": "மருத்துவத் தரவு செயலாக்க ஒப்புதல் (கட்டாயம்). இந்த அறிவிப்பைப் புரிந்துகொண்டேன். நான் கூறும் அறிகுறிகளையும் இந்தப் பரிசோதனையின் உயிர் அறிகுறிகளையும் RMP ஆய்வுக்காகச் செயலாக்க ஒப்புகிறேன்.",
+        "consent_photo_label": "தடிப்பு மற்றும் தோல் புகைப்பட ஒப்புதல் (விருப்பம்). RMP ஆய்வுக்கான நெருக்கப் படத்துக்குத் தெளிவாக அனுமதிக்கிறேன். இதைத் தேர்ந்தெடுக்காவிட்டால் கேமரா அணைந்தே இருக்கும்.",
+        "consent_notice": "VINEXA பராமரிப்பு வழிகாட்டலுக்கு உதவுகிறது. இது தகுதியான மருத்துவருக்கு மாற்றாகாது. மருத்துவ அவசரத்திற்கு 108-ஐ அழைக்கவும்.",
+        "consent_status_title": "ஒப்புதல் நிலை",
+        "status_need": "தொடர கட்டாய ஒப்புதல் தேவை.",
+        "status_no_photo": "இந்த வருகைக்கான தனியுரிமை ஒப்புதல் பதிவாகியது. தடிப்பு புகைப்பட அனுமதி இல்லை. கேமரா அணைந்துள்ளது.",
+        "status_photo": "இந்த வருகைக்கான தனியுரிமை ஒப்புதல் பதிவாகியது. தடிப்பு புகைப்படம் அடுத்த படிக்கு அனுமதிக்கப்பட்டது. இந்தத் திரையில் கேமரா இயக்கப்படாது.",
+        "consent_back": "பின்செல்",
+        "consent_continue": "ஒப்புக்கொண்டு தொடரவும்",
+        "screen3_title": "திரை 03 இன்னும் உருவாக்கப்படவில்லை",
+        "screen3_body": "உங்கள் ஒப்புதல் இந்த வருகைக்கு மட்டுமே சேமிக்கப்பட்டுள்ளது. அடுத்த திரை நீங்கள் ஒப்புதல் அளித்த பிறகு சேர்க்கப்படும்.",
+        "screen3_back": "ஒப்புதலுக்குத் திரும்பு",
+    },
+    "kn": {
+        "consent_intro": "ನಿಮ್ಮ ಆರೋಗ್ಯ ತಪಾಸಣೆ ಆರಂಭಿಸುವ ಮೊದಲು ಡೇಟಾ ರಕ್ಷಣೆ ವಿವರಗಳನ್ನು ಓದಿ ನಿಮ್ಮ ಒಪ್ಪಿಗೆ ನೀಡಿ.",
+        "consent_card_title": "ಸರಳ ಗೌಪ್ಯತಾ ಸೂಚನೆ",
+        "consent_card_subtitle": "ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ನಾವು ಹೇಗೆ ರಕ್ಷಿಸಿ ಬಳಸುತ್ತೇವೆ (DPDP ಕಾಯ್ದೆ 2023)",
+        "consent_points": [
+            "ಏಕೆ: ಈ ತಪಾಸಣೆಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡಲು ಮತ್ತು ನೋಂದಾಯಿತ ವೈದ್ಯರ (RMP) ಪರಿಶೀಲನೆಗೆ ಮಾಹಿತಿ ಸಿದ್ಧಪಡಿಸಲು.",
+            "ಏನು ಬೇಕು: ನೀವು ಹೇಳುವ ಲಕ್ಷಣಗಳು ಮತ್ತು ಈ ಭೇಟಿಯ ವೈಟಲ್ಸ್. ದದ್ದು ಫೋಟೋ ನೀವು ಪ್ರತ್ಯೇಕ ಅನುಮತಿ ನೀಡಿದರೆ ಮಾತ್ರ ಸೇರುತ್ತದೆ.",
+            "ರಕ್ಷಣೆ: ಈ ತಪಾಸಣೆಯ ಆರೋಗ್ಯ ಮಾಹಿತಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗುತ್ತದೆ. ವಾಣಿಜ್ಯ ಬಳಕೆಗೆ ಹಂಚಲಾಗುವುದಿಲ್ಲ.",
+            "RMP ಪರಿಶೀಲನೆ: ವೈದ್ಯಕೀಯ ಮೌಲ್ಯಮಾಪನ ಮತ್ತು ವೈದ್ಯಕೀಯ ನಿರ್ಧಾರಗಳಿಗೆ RMP ಪರಿಶೀಲನೆ ಅಗತ್ಯ.",
+            "ಛಾಯಾಗ್ರಹಣ: ದದ್ದು ಫೋಟೋ ಐಚ್ಛಿಕ. ಅದಕ್ಕೆ ಪ್ರತ್ಯೇಕ ಅನುಮತಿ ಬೇಕು. ಅನುಮತಿ ಇಲ್ಲದಿದ್ದರೆ ಕ್ಯಾಮೆರಾ ಆಫ್ ಆಗಿರುತ್ತದೆ.",
+            "ಸೆಷನ್ ಮುಕ್ತಾಯ: ಈ ಕಿಯೋಸ್ಕ್ ಭೇಟಿಯ ಮಾಹಿತಿ ಸೆಷನ್ ಪೂರ್ಣ, ಸಮಯ ಮುಕ್ತಾಯ ಅಥವಾ ರದ್ದಾದಾಗ ಅಳಿಸಲಾಗುತ್ತದೆ.",
+            "ನಿಮ್ಮ ಆಯ್ಕೆ: ಒಪ್ಪಿಗೆ ನೀಡದಿರಬಹುದು ಅಥವಾ ತಪಾಸಣೆ ಪೂರ್ಣವಾಗುವ ಮೊದಲು ಹಿಂಪಡೆಯಬಹುದು.",
+        ],
+        "consent_auth_heading": "ಸ್ಪಷ್ಟ ಒಪ್ಪಿಗೆ ಮತ್ತು ಅನುಮತಿಗಳು",
+        "consent_required_label": "ವೈದ್ಯಕೀಯ ಡೇಟಾ ಸಂಸ್ಕರಣಾ ಒಪ್ಪಿಗೆ (ಕಡ್ಡಾಯ). ಈ ಸೂಚನೆಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಂಡಿದ್ದೇನೆ. ನಾನು ಹೇಳುವ ಲಕ್ಷಣಗಳು ಮತ್ತು ಈ ತಪಾಸಣೆಯ ವೈಟಲ್ಸ್ ಅನ್ನು RMP ಪರಿಶೀಲನೆಗೆ ಸಂಸ್ಕರಿಸಲು ಒಪ್ಪುತ್ತೇನೆ.",
+        "consent_photo_label": "ದದ್ದು ಮತ್ತು ಚರ್ಮದ ಫೋಟೋ ಒಪ್ಪಿಗೆ (ಐಚ್ಛಿಕ). RMP ಪರಿಶೀಲನೆಗೆ ಕ್ಲೋಸ್-ಅಪ್ ಫೋಟೋಗೆ ನಾನು ಸ್ಪಷ್ಟವಾಗಿ ಅನುಮತಿಸುತ್ತೇನೆ. ಇದನ್ನು ಆಯ್ಕೆ ಮಾಡದಿದ್ದರೆ ಕ್ಯಾಮೆರಾ ಆಫ್ ಆಗಿರುತ್ತದೆ.",
+        "consent_notice": "VINEXA ಆರೈಕೆ ಮಾರ್ಗದರ್ಶನಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಇದು ಅರ್ಹ ವೈದ್ಯರ ಬದಲಿ ಅಲ್ಲ. ವೈದ್ಯಕೀಯ ತುರ್ತು ಸಂದರ್ಭದಲ್ಲಿ 108ಗೆ ಕರೆ ಮಾಡಿ.",
+        "consent_status_title": "ಒಪ್ಪಿಗೆ ಸ್ಥಿತಿ",
+        "status_need": "ಮುಂದುವರಿಯಲು ಕಡ್ಡಾಯ ಒಪ್ಪಿಗೆ ಅಗತ್ಯ.",
+        "status_no_photo": "ಈ ಭೇಟಿಗೆ ಗೌಪ್ಯತಾ ಒಪ್ಪಿಗೆ ದಾಖಲಾಗಿದೆ. ದದ್ದು ಫೋಟೋಗೆ ಅನುಮತಿ ಇಲ್ಲ. ಕ್ಯಾಮೆರಾ ಆಫ್ ಆಗಿದೆ.",
+        "status_photo": "ಈ ಭೇಟಿಗೆ ಗೌಪ್ಯತಾ ಒಪ್ಪಿಗೆ ದಾಖಲಾಗಿದೆ. ದದ್ದು ಫೋಟೋ ಮುಂದಿನ ಹಂತಕ್ಕೆ ಅನುಮತಿಯಾಗಿದೆ. ಈ ಪರದೆಯಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಆನ್ ಆಗುವುದಿಲ್ಲ.",
+        "consent_back": "ಹಿಂದೆ",
+        "consent_continue": "ಒಪ್ಪಿ ಮುಂದುವರಿಯಿರಿ",
+        "screen3_title": "ಪರದೆ 03 ಇನ್ನೂ ನಿರ್ಮಿಸಿಲ್ಲ",
+        "screen3_body": "ನಿಮ್ಮ ಒಪ್ಪಿಗೆ ಈ ಭೇಟಿಗೆ ಮಾತ್ರ ಉಳಿದಿದೆ. ಮುಂದಿನ ಪರದೆಯನ್ನು ನೀವು ಅನುಮೋದಿಸಿದ ನಂತರ ಸೇರಿಸಲಾಗುತ್ತದೆ.",
+        "screen3_back": "ಒಪ್ಪಿಗೆಗೆ ಹಿಂದಿರುಗಿ",
+    },
+}
+
+# Shown in English at the bottom of Screen 02.
+KEY_CAPABILITIES = (
+    "Enforces a mandatory, non-bypassable consent gate covering DPDP Act 2023 "
+    "data minimization, encrypted storage, RMP review scope, and explicit "
+    "authorization for clinical rash photography prior to enabling the kiosk camera."
+)
+
+
 def get_copy(language: str) -> dict[str, str | list[str]]:
-    """Return every Screen 01 sentence for the selected language."""
+    """Return Screen 01 and Screen 02 sentences for the selected language."""
     code = language if language in TEXT else "en"
     data: dict[str, str | list[str]] = dict(TEXT[code])
+    data.update(CONSENT[code])
     data["help_lines"] = HELP[code]
     data["emergency_lines"] = EMERGENCY[code]
     return data

@@ -18,6 +18,9 @@ DEFAULTS = {
     "font_step": DEFAULT_FONT_STEP,
     "audio_on": True,
     "view": "welcome",
+    "consent_ack": False,
+    "photo_authorized": False,
+    "camera_enabled": False,
 }
 
 
@@ -47,3 +50,15 @@ def show_placeholder() -> None:
 
 def show_welcome() -> None:
     st.session_state.view = "welcome"
+
+
+def show_consent() -> None:
+    """Open Screen 02. The camera stays off."""
+    st.session_state.view = "consent"
+    st.session_state.camera_enabled = False
+
+
+def show_screen_three_placeholder() -> None:
+    """Temporary stop. Screen 03 is not built."""
+    st.session_state.view = "screen_03_placeholder"
+    st.session_state.camera_enabled = False

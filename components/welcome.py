@@ -8,7 +8,7 @@ from pathlib import Path
 import streamlit as st
 
 from components.copy import LANGUAGES
-from components.state import set_language, show_placeholder, show_welcome
+from components.state import set_language, show_consent, show_welcome
 
 DOCTOR_PATH = Path(__file__).resolve().parent.parent / "assets" / "doctor_avatar.png"
 
@@ -40,7 +40,7 @@ def render_welcome(copy: dict[str, str | list[str]]) -> None:
                 width="stretch",
                 type="primary",
             ):
-                show_placeholder()
+                show_consent()
                 st.rerun()
             st.html(f"<p class='vx-time'>{_esc(copy['time_note'])}</p>")
 

@@ -44,46 +44,6 @@ def inject_styles(font_step: int, language: str) -> None:
         div[data-testid="stDialog"] {{
             zoom: {zoom};
         }}
-        .vx-spec-kicker {{
-            color: #5E7388;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            margin: 0;
-        }}
-        .vx-spec-title {{
-            color: #10233F;
-            font-size: 1.55rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin: 0.22rem 0 0.45rem;
-        }}
-        .vx-spec-right {{
-            text-align: right;
-        }}
-        .vx-spec-badge {{
-            display: inline-block;
-            background: #D7ECFB;
-            color: #145A94;
-            border-radius: 999px;
-            padding: 0.22rem 0.7rem;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-        }}
-        .vx-spec-name {{
-            color: #10233F;
-            font-size: 0.98rem;
-            font-weight: 700;
-            margin-top: 0.35rem;
-        }}
-        .vx-spec-line {{
-            height: 2px;
-            width: 100%;
-            background: #10233F;
-            margin: 0.1rem 0 0.85rem;
-            border-radius: 1px;
-        }}
         .st-key-kiosk_shell {{
             border: 2px solid #8AA4B8 !important;
             border-radius: 16px !important;
@@ -276,6 +236,102 @@ def inject_styles(font_step: int, language: str) -> None:
         .vx-placeholder p {{
             color: #5E7388;
             margin: 0;
+        }}
+        .vx-steps {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem 0.8rem;
+            list-style: none;
+            margin: 0 0 0.9rem;
+            padding: 0;
+        }}
+        .vx-step {{
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: #8AA0B4;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }}
+        .vx-step span {{
+            width: 1.35rem;
+            height: 1.35rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #D5E3EE;
+            background: #ffffff;
+        }}
+        .vx-step.is-current {{
+            color: #145A94;
+        }}
+        .vx-step.is-current span,
+        .vx-step.is-done span {{
+            background: #1B8FD0;
+            border-color: #1B8FD0;
+            color: #ffffff;
+        }}
+        .vx-consent-title {{
+            color: #10233F;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            margin: 0.2rem 0 0.25rem;
+        }}
+        .vx-consent-intro,
+        .vx-consent-notice,
+        .vx-keycaps {{
+            color: #5E7388;
+            margin: 0.15rem 0 0.75rem;
+        }}
+        .vx-consent-card {{
+            background: #F3F9FD;
+            border: 1px solid #D5E6F2;
+            border-radius: 16px;
+            padding: 0.9rem 1rem 0.4rem;
+            margin-bottom: 0.8rem;
+        }}
+        .vx-consent-card-title,
+        .vx-consent-auth {{
+            color: #10233F;
+            font-size: 1.02rem;
+            font-weight: 800;
+            margin: 0 0 0.25rem;
+        }}
+        .vx-consent-sub {{
+            color: #1A3148;
+            font-weight: 700;
+            margin: 0 0 0.35rem;
+        }}
+        .vx-consent-list {{
+            margin: 0.2rem 0 0.6rem;
+            padding-left: 1.15rem;
+            color: #1A3148;
+        }}
+        .vx-consent-list li {{
+            margin: 0.28rem 0;
+        }}
+        .st-key-consent_continue button {{
+            background: linear-gradient(90deg, #1B7FE0 0%, #1ECAD3 100%) !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 12px !important;
+            min-height: 48px;
+            font-weight: 800;
+        }}
+        .st-key-consent_back button {{
+            background: #ffffff !important;
+            color: #10233F !important;
+            border: 1.5px solid #8AA4B8 !important;
+            border-radius: 12px !important;
+            min-height: 48px;
+            font-weight: 700;
+        }}
+        .vx-keycaps {{
+            border-top: 1px solid #E6EEF5;
+            padding-top: 0.7rem;
+            font-size: 0.82rem;
         }}
         </style>
         """

@@ -1,4 +1,4 @@
-"""Top bar: screen label, brand, location, text size, audio, and operator help."""
+"""Top bar: brand, location, text size, audio, and operator help."""
 
 from __future__ import annotations
 
@@ -9,28 +9,6 @@ import streamlit as st
 from components.state import change_font, toggle_audio
 
 LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "logo_mark.png"
-
-
-def render_spec_heading() -> None:
-    """Screen label from the design page. It stays in English."""
-    left, right = st.columns([1.4, 1], vertical_alignment="center")
-    with left:
-        st.html(
-            "<div class='vx-spec-kicker'>SCREEN 01 OF 16 • PATIENT KIOSK JOURNEY</div>"
-            "<h2 class='vx-spec-title'>Welcome &amp; Language Selection</h2>"
-        )
-    with right:
-        st.html(
-            "<div class='vx-spec-right'>"
-            "<span class='vx-spec-badge'>FR-001 • FR-006</span>"
-            "<div class='vx-spec-name'>Entry &amp; Accessibility Shell</div>"
-            "</div>"
-        )
-
-
-def render_spec_divider() -> None:
-    """Navy line under the screen label, across the content width."""
-    st.html("<div class='vx-spec-line' role='separator'></div>")
 
 
 def render_header(copy: dict[str, str | list[str]]) -> None:
