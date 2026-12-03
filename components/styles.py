@@ -2814,6 +2814,681 @@ def inject_styles(font_step: int, language: str) -> None:
             text-align: left !important;
             justify-content: flex-start !important;
         }}
+        .st-key-rq_header {{
+            background: #10233F;
+            border-radius: 14px;
+            padding: 0.7rem 0.9rem 0.55rem;
+            margin-bottom: 0.15rem;
+        }}
+        .st-key-rq_header .vx-rq-name {{
+            color: #ffffff;
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            line-height: 1;
+        }}
+        .st-key-rq_header .vx-rq-tag {{
+            color: #D5E2EE;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            line-height: 1.35;
+            margin-top: 0.18rem;
+        }}
+        .vx-rq-stats {{
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+        }}
+        .vx-rq-pill {{
+            display: inline-block;
+            background: #FDECEC;
+            color: #C81E1E;
+            border-radius: 999px;
+            padding: 0.38rem 0.7rem;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            line-height: 1.35;
+        }}
+        .vx-rq-demo {{
+            display: inline-block;
+            background: #E7F0FB;
+            color: #145A94;
+            border-radius: 999px;
+            padding: 0.16rem 0.45rem;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }}
+        .vx-rq-person b,
+        .vx-rq-person span {{
+            display: block;
+        }}
+        .vx-rq-person b {{
+            color: #ffffff;
+            font-size: 0.82rem;
+        }}
+        .vx-rq-person span {{
+            color: #D5E2EE;
+            font-size: 0.7rem;
+        }}
+        .st-key-rq_avatar {{
+            position: relative;
+            width: 46px;
+        }}
+        .st-key-rq_avatar [data-testid="stImage"] {{
+            position: relative;
+        }}
+        .st-key-rq_avatar [data-testid="stImage"]::after {{
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #22C55E;
+            border: 2px solid #10233F;
+            right: 0;
+            bottom: 2px;
+        }}
+        .st-key-rq_header [data-testid="stIconMaterial"],
+        .st-key-rq_header .material-symbols-rounded {{
+            color: #ffffff;
+            font-size: 22px;
+        }}
+        .vx-rq-clock {{
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.4rem;
+            color: #5E7388;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin: 0.35rem 0.15rem 0.45rem;
+        }}
+        .st-key-rq_tab_all button,
+        .st-key-rq_tab_priority button,
+        .st-key-rq_tab_awaiting button,
+        .st-key-rq_tab_referred button {{
+            background: transparent !important;
+            color: #5E7388 !important;
+            border: none !important;
+            border-bottom: 3px solid transparent !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            font-weight: 800 !important;
+            font-size: 0.74rem !important;
+            min-height: 44px;
+            padding: 0.2rem 0.1rem 0.35rem !important;
+            white-space: normal !important;
+        }}
+        .st-key-rq_tab_all button[data-testid="stBaseButton-primary"],
+        .st-key-rq_tab_priority button[data-testid="stBaseButton-primary"],
+        .st-key-rq_tab_awaiting button[data-testid="stBaseButton-primary"],
+        .st-key-rq_tab_referred button[data-testid="stBaseButton-primary"] {{
+            color: #10233F !important;
+            border-bottom-color: #14B8C8 !important;
+        }}
+        .st-key-rq_tab_priority button [data-testid="stIconMaterial"],
+        .st-key-rq_tab_priority button .material-symbols-rounded {{
+            color: #E11D48 !important;
+        }}
+        .st-key-rq_toolbar [data-testid="stTextInput"] input {{
+            border-radius: 10px;
+            min-height: 40px;
+        }}
+        .st-key-rq_toolbar [data-testid="stSelectbox"] label p,
+        .st-key-rq_toolbar [data-testid="stSelectbox"] label {{
+            color: #5E7388;
+            font-size: 0.68rem;
+            font-weight: 700;
+        }}
+        .st-key-rq_refresh button {{
+            background: #ffffff !important;
+            color: #10233F !important;
+            border: 1px solid #D7E6F0 !important;
+            border-radius: 10px !important;
+            font-weight: 800 !important;
+            font-size: 0.7rem !important;
+            min-height: 40px;
+            white-space: normal !important;
+        }}
+        .vx-rq-note,
+        .vx-rq-empty {{
+            color: #5E7388;
+            font-size: 0.75rem;
+            margin: 0.2rem 0 0.45rem;
+        }}
+        .vx-rq-colhead {{
+            color: #7B90A4;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            line-height: 1.3;
+        }}
+        .st-key-rq_head {{
+            border-bottom: 1px solid #E6EEF5;
+            margin-bottom: 0.35rem;
+            padding-bottom: 0.25rem;
+        }}
+        div[class*="st-key-rq_row_"] {{
+            border: 1px solid #E3EEF5;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(16, 35, 63, 0.05);
+            padding: 0.35rem 0.45rem 0.2rem !important;
+            margin-bottom: 0.45rem;
+        }}
+        .vx-rq-id {{
+            color: #10233F;
+            font-size: 0.74rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }}
+        .vx-rq-meta,
+        .vx-rq-complaint,
+        .vx-rq-status span {{
+            color: #4C6278;
+            font-size: 0.7rem;
+            line-height: 1.35;
+        }}
+        .vx-rq-complaint {{
+            margin: 0;
+        }}
+        .vx-rq-status span,
+        .vx-rq-flag,
+        .vx-rq-vital,
+        .vx-rq-check,
+        .vx-rq-badge-note {{
+            display: block;
+        }}
+        .vx-rq-flag,
+        .vx-rq-vital,
+        .vx-rq-check {{
+            font-size: 0.68rem;
+            line-height: 1.35;
+        }}
+        .vx-rq-flag.is-ok,
+        .vx-rq-vital.is-ok,
+        .vx-rq-check {{
+            color: #1B8A4A;
+        }}
+        .vx-rq-flag.is-warn,
+        .vx-rq-vital.is-warn {{
+            color: #E07A12;
+            font-weight: 700;
+        }}
+        .vx-rq-flag.is-muted,
+        .vx-rq-vital.is-muted {{
+            color: #3D5166;
+        }}
+        .vx-rq-check {{
+            font-weight: 700;
+        }}
+        .vx-rq-badge {{
+            display: inline-flex;
+            align-items: center;
+            gap: 0.15rem;
+            border-radius: 999px;
+            padding: 0.18rem 0.45rem;
+            font-size: 0.58rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            line-height: 1.2;
+        }}
+        .vx-rq-badge.is-priority {{
+            background: #FDE8EE;
+            color: #D2164A;
+        }}
+        .vx-rq-badge.is-critical {{
+            background: #FDECEC;
+            color: #C81E1E;
+        }}
+        .vx-rq-badge.is-high {{
+            background: #FFF1E0;
+            color: #E07A12;
+        }}
+        .vx-rq-badge.is-awaiting {{
+            background: #E6F7F6;
+            color: #0F8F86;
+        }}
+        .vx-rq-badge.is-referred {{
+            background: #E7F0FB;
+            color: #2F6FDB;
+        }}
+        .vx-rq-badge-note {{
+            color: #2F6FDB;
+            font-size: 0.66rem;
+            font-weight: 700;
+            margin-top: 0.15rem;
+        }}
+        .vx-rq-wait {{
+            display: inline-flex;
+            align-items: center;
+            gap: 0.15rem;
+            color: #C47A12;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }}
+        .st-key-rq_header [data-testid="stHorizontalBlock"],
+        .st-key-rq_toolbar [data-testid="stHorizontalBlock"],
+        .st-key-rq_head [data-testid="stHorizontalBlock"],
+        .st-key-rq_footer [data-testid="stHorizontalBlock"],
+        div[class*="st-key-rq_row_"] [data-testid="stHorizontalBlock"] {{
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+        }}
+        .st-key-rq_head [data-testid="stHorizontalBlock"],
+        div[class*="st-key-rq_row_"] [data-testid="stHorizontalBlock"] {{
+            min-width: 1040px;
+        }}
+        .st-key-kiosk_shell:has(.st-key-rq_header) {{
+            overflow-x: auto;
+        }}
+        .vx-rq-stack .material-symbols-rounded,
+        .vx-rq-wait .material-symbols-rounded,
+        .vx-rq-badge .material-symbols-rounded {{
+            font-family: "Material Symbols Rounded" !important;
+            font-weight: normal !important;
+            font-style: normal !important;
+            font-size: 14px !important;
+            line-height: 1 !important;
+            letter-spacing: normal !important;
+            text-transform: none !important;
+            display: inline-block;
+            vertical-align: text-bottom;
+            font-feature-settings: "liga" !important;
+            -webkit-font-feature-settings: "liga" !important;
+        }}
+        div[class*="st-key-rq_open_"] button {{
+            background: #12A8C4 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 999px !important;
+            font-size: 0.62rem !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.02em;
+            min-height: 36px;
+            white-space: normal !important;
+            line-height: 1.25 !important;
+        }}
+        .vx-rq-showing,
+        .vx-rq-sys {{
+            color: #5E7388;
+            font-size: 0.7rem;
+            line-height: 1.4;
+            margin: 0;
+        }}
+        .st-key-rq_footer {{
+            border-top: 1px solid #E6EEF5;
+            margin-top: 0.35rem;
+            padding-top: 0.45rem;
+        }}
+        .st-key-rq_pager button[data-testid="stBaseButton-primary"] {{
+            background: #14B8C8 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 8px !important;
+            min-height: 34px;
+            min-width: 34px;
+            font-weight: 800;
+        }}
+        .st-key-rq_pager button[data-testid="stBaseButton-secondary"] {{
+            background: #ffffff !important;
+            color: #10233F !important;
+            border: 1px solid #D7E6F0 !important;
+            border-radius: 8px !important;
+            min-height: 34px;
+            font-weight: 700;
+        }}
+        .st-key-rq_refresh_foot button,
+        .st-key-rq_from_login button {{
+            background: #1286C2 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 10px !important;
+            font-weight: 800;
+        }}
+        .st-key-rq_refresh_foot button {{
+            background: transparent !important;
+            color: #1B8FD0 !important;
+            border: none !important;
+            box-shadow: none !important;
+            min-height: 32px;
+            font-weight: 800;
+        }}
+        .st-key-rq_from_login button {{
+            min-height: 48px;
+        }}
+        .st-key-rs_header {{
+            background: #10233F;
+            border-radius: 14px 14px 0 0;
+            padding: 0.55rem 0.75rem 0.4rem;
+        }}
+        .st-key-rs_header .vx-rs-name {{
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            line-height: 1.1;
+        }}
+        .st-key-rs_header .vx-rs-name span {{
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+        }}
+        .st-key-rs_header .vx-rs-tag {{
+            color: #D5E2EE;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            margin-top: 0.15rem;
+        }}
+        .vx-rs-person b,
+        .vx-rs-person span {{
+            display: block;
+            text-align: right;
+        }}
+        .vx-rs-person b {{
+            color: #ffffff;
+            font-size: 0.78rem;
+        }}
+        .vx-rs-person span {{
+            color: #D5E2EE;
+            font-size: 0.66rem;
+        }}
+        .st-key-rs_avatar {{
+            position: relative;
+            width: 42px;
+        }}
+        .st-key-rs_avatar [data-testid="stImage"]::after {{
+            content: "";
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22C55E;
+            border: 2px solid #10233F;
+            right: 0;
+            bottom: 1px;
+        }}
+        .st-key-rs_header [data-testid="stIconMaterial"],
+        .st-key-rs_header .material-symbols-rounded {{
+            color: #ffffff;
+            font-size: 20px;
+        }}
+        .vx-rs-clock {{
+            color: #D5E2EE;
+            text-align: right;
+            font-size: 0.68rem;
+            font-weight: 700;
+            margin: 0.15rem 0 0;
+        }}
+        .st-key-rs_header .material-symbols-rounded {{
+            font-family: "Material Symbols Rounded" !important;
+            font-weight: normal !important;
+            font-style: normal !important;
+            line-height: 1 !important;
+            letter-spacing: normal !important;
+            text-transform: none !important;
+            font-feature-settings: "liga" !important;
+            -webkit-font-feature-settings: "liga" !important;
+        }}
+        .st-key-rs_nav {{
+            background: #0C1C33;
+            border-radius: 0 0 10px 10px;
+            padding: 0.25rem 0.35rem 0.4rem;
+            margin: -0.35rem 0 0.45rem;
+        }}
+        .st-key-rs_nav button {{
+            background: transparent !important;
+            color: #D5E2EE !important;
+            border: none !important;
+            border-radius: 8px !important;
+            font-size: 0.68rem !important;
+            font-weight: 700 !important;
+            min-height: 34px;
+            white-space: normal !important;
+        }}
+        .vx-rs-current {{
+            background: #14B8C8;
+            color: #ffffff;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.68rem;
+            font-weight: 800;
+            line-height: 1.25;
+            padding: 0.4rem 0.3rem;
+        }}
+        .vx-rs-patient {{
+            display: flex;
+            justify-content: space-between;
+            gap: 0.6rem;
+            align-items: center;
+            background: #F7FAFC;
+            border: 1px solid #E3EEF5;
+            border-radius: 10px;
+            padding: 0.4rem 0.6rem;
+            margin-top: 0.45rem;
+        }}
+        .vx-rs-patient span {{
+            color: #1A3148;
+            font-size: 0.68rem;
+            font-weight: 700;
+        }}
+        .vx-rs-patient b {{
+            flex: 0 0 auto;
+            background: #E5F8EF;
+            color: #157A45;
+            border-radius: 999px;
+            padding: 0.22rem 0.5rem;
+            font-size: 0.6rem;
+            letter-spacing: 0.02em;
+        }}
+        .vx-rs-note,
+        .vx-rs-caption {{
+            color: #5E7388;
+            font-size: 0.68rem;
+            margin: 0.3rem 0;
+        }}
+        .st-key-rs_left,
+        .st-key-rs_mid,
+        .st-key-rs_right {{
+            background: #F4F7FA;
+            border: 1px solid #E3EEF5;
+            border-radius: 12px;
+            padding: 0.4rem 0.45rem 0.5rem;
+        }}
+        .vx-rs-col {{
+            color: #10233F;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            margin: 0.1rem 0 0.35rem;
+        }}
+        .vx-rs-sub {{
+            color: #145A94;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            margin: 0.45rem 0 0.2rem;
+        }}
+        .vx-rs-card,
+        .vx-rs-turn,
+        .vx-rs-lab {{
+            background: #ffffff;
+            border: 1px solid #E3EEF5;
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(16, 35, 63, 0.04);
+            padding: 0.4rem 0.5rem;
+            margin: 0.28rem 0;
+        }}
+        .vx-rs-card h3,
+        .vx-rs-lab h3,
+        .vx-rs-turn b {{
+            color: #10233F;
+            font-size: 0.66rem;
+            margin: 0;
+        }}
+        .vx-rs-card p,
+        .vx-rs-turn p,
+        .vx-rs-lab p {{
+            color: #3D5166;
+            font-size: 0.66rem;
+            line-height: 1.35;
+            margin: 0.12rem 0;
+        }}
+        .vx-rs-wave {{
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 28px;
+            margin-top: 0.25rem;
+        }}
+        .vx-rs-wave i {{
+            display: block;
+            width: 3px;
+            background: #1B8FD0;
+            border-radius: 2px;
+        }}
+        .vx-rs-time {{
+            color: #5E7388;
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-align: right;
+            margin: 0;
+        }}
+        .vx-rs-items {{
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }}
+        .vx-rs-items li {{
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #ffffff;
+            border: 1px solid #E6EEF5;
+            border-radius: 8px;
+            padding: 0.22rem 0.35rem;
+            margin: 0.18rem 0;
+            font-size: 0.64rem;
+        }}
+        .vx-rs-items li span {{
+            flex: 1;
+            color: #1A3148;
+        }}
+        .vx-rs-items li b {{
+            border-radius: 999px;
+            padding: 0.08rem 0.35rem;
+            font-size: 0.56rem;
+            letter-spacing: 0.03em;
+        }}
+        .vx-rs-items li b.is-confirmed {{
+            background: #E5F8EF;
+            color: #157A45;
+        }}
+        .vx-rs-items li b.is-denied {{
+            background: #FDECEC;
+            color: #C81E1E;
+        }}
+        .vx-rs-items li b.is-unknown {{
+            background: #EEF2F6;
+            color: #5E7388;
+        }}
+        .vx-rs-items li em {{
+            color: #1B8FD0;
+            font-style: normal;
+            font-size: 0.58rem;
+            font-weight: 700;
+        }}
+        .vx-rs-trail {{
+            margin: 0.1rem 0 0.2rem;
+            padding-left: 1rem;
+            color: #3D5166;
+            font-size: 0.66rem;
+        }}
+        .vx-rs-pair {{
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 0.25rem 0.4rem;
+            align-items: start;
+        }}
+        .vx-rs-pair strong {{
+            color: #10233F;
+            font-size: 0.78rem;
+        }}
+        .st-key-kiosk_shell:has(.st-key-rs_header) {{
+            overflow-x: auto;
+        }}
+        .st-key-kiosk_shell:has(.st-key-rs_header) [data-testid="stHorizontalBlock"]:has(.st-key-rs_left) {{
+            flex-wrap: nowrap !important;
+            min-width: 1080px;
+            align-items: flex-start !important;
+        }}
+        .vx-rs-pair strong b,
+        .vx-rs-lines i {{
+            color: #157A45;
+            font-style: normal;
+            font-size: 0.6rem;
+            font-weight: 800;
+        }}
+        .vx-rs-raw {{
+            font-family: ui-monospace, Consolas, monospace;
+            font-size: 0.6rem !important;
+        }}
+        .vx-rs-valid {{
+            color: #8AA0B4 !important;
+            font-size: 0.58rem !important;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }}
+        .vx-rs-audit {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.7rem;
+            align-items: center;
+            border-top: 1px solid #E6EEF5;
+            margin-top: 0.55rem;
+            padding-top: 0.45rem;
+            color: #5E7388;
+            font-size: 0.66rem;
+        }}
+        .vx-rs-audit p {{
+            flex-basis: 100%;
+            margin: 0;
+        }}
+        .st-key-rs_photo button,
+        .st-key-rs_notes button {{
+            background: #ffffff !important;
+            color: #10233F !important;
+            border: 1px solid #D7E6F0 !important;
+            border-radius: 8px !important;
+            font-size: 0.64rem !important;
+            font-weight: 800 !important;
+            min-height: 36px;
+            white-space: normal !important;
+        }}
+        .st-key-rs_proceed button {{
+            background: #12A8C4 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 8px !important;
+            font-size: 0.64rem !important;
+            font-weight: 800 !important;
+            min-height: 36px;
+            white-space: normal !important;
+        }}
+        .st-key-rs_play button {{
+            background: #10233F !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 8px !important;
+            min-height: 34px;
+            font-size: 0.7rem !important;
+            font-weight: 800 !important;
+        }}
         </style>
         """
     )

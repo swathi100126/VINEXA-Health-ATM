@@ -11,6 +11,8 @@ Screen 09 is the unusable-photo and offline-analyzer fallback page.
 Screen 10 is the clinician review workspace.
 Screen 11 is the administration and audit dashboard.
 Screen 12 is the RMP login page.
+Screen 13 is the RMP case triage queue.
+Screen 14 is the RMP source history and lab provenance page.
 Shared pieces live in components/. The Groq key check lives in backend/.
 """
 
@@ -18,6 +20,8 @@ import streamlit as st
 
 from components.admin import render_admin, render_admin_key_capabilities
 from components.rmp_login import render_rmp_login, render_rmp_login_key_capabilities
+from components.rmp_queue import render_rmp_queue, render_rmp_queue_key_capabilities
+from components.rmp_source import render_rmp_source, render_rmp_source_key_capabilities
 from components.camera import (
     render_camera,
     render_camera_key_capabilities,
@@ -64,7 +68,7 @@ init_state()
 requested = st.query_params.get("view")
 if isinstance(requested, list):
     requested = requested[0] if requested else ""
-if str(requested) in {"fallback", "clinician", "admin", "rmp"}:
+if str(requested) in {"fallback", "clinician", "admin", "rmp", "rmp_queue", "rmp_source"}:
     st.session_state.view = str(requested)
     st.session_state.camera_enabled = False
     st.session_state.mic_enabled = False
@@ -74,7 +78,23 @@ copy = get_copy(str(st.session_state.language))
 inject_styles(int(st.session_state.font_step), str(st.session_state.language))
 
 view = str(st.session_state.view)
-if view == "rmp":
+if view == "rmp_source":
+    render_spec_heading(
+        "SCREEN 14 OF 16 • DOCTOR LOGIN & RMP FLOW (3 OF 5)",
+        "Source History, Transcript Provenance & Validated Lab Findings",
+        "FR-035 • FR-011 • FR-020",
+        "Raw Payload & Transcript Traceability",
+    )
+    render_spec_divider()
+elif view == "rmp_queue":
+    render_spec_heading(
+        "SCREEN 13 OF 16 • DOCTOR LOGIN & RMP FLOW (2 OF 5)",
+        "RMP Case Triage & Priority Review Queue",
+        "FR-034 • FR-037",
+        "Urgency Filtering & Case Routing",
+    )
+    render_spec_divider()
+elif view == "rmp":
     render_spec_heading(
         "SCREEN 12 OF 16 • DOCTOR LOGIN & RMP FLOW (1 OF 5)",
         "RMP Login & OIDC Authentication",
@@ -108,7 +128,13 @@ elif view == "fallback":
     render_spec_divider()
 
 with st.container(border=True, key="kiosk_shell"):
-    if view == "rmp":
+    if view == "rmp_source":
+        render_rmp_source(copy)
+        render_rmp_source_key_capabilities()
+    elif view == "rmp_queue":
+        render_rmp_queue(copy)
+        render_rmp_queue_key_capabilities()
+    elif view == "rmp":
         render_rmp_login(copy)
         render_rmp_login_key_capabilities()
     elif view == "admin":

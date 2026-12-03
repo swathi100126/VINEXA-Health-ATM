@@ -13,6 +13,7 @@ from pathlib import Path
 import streamlit as st
 
 from components.copy import RMP_LOGIN_KEY_CAPABILITIES
+from components.state import show_rmp_queue
 
 LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "logo_mark.png"
 
@@ -37,7 +38,16 @@ def render_rmp_login(copy: dict[str, str | list[str]]) -> None:
     with right:
         _render_gate(copy)
     st.html(f"<p class='vx-rm-foot'>{_esc(copy['rm_footer'])}</p>")
+    _render_continue(copy)
     _maybe_dialog(copy)
+
+
+def _render_continue(copy: dict[str, str | list[str]]) -> None:
+    """Open Screen 13. The login form stays as it is."""
+    if st.button(str(copy["rm_next"]), key="rq_from_login", width="stretch"):
+        show_rmp_queue()
+        st.rerun()
+    st.html(f"<p class='vx-rm-foot'>{_esc(copy['rm_next_note'])}</p>")
 
 
 def render_rmp_login_key_capabilities() -> None:

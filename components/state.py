@@ -64,6 +64,14 @@ DEFAULTS = {
     "admin_dialog": "",
     "rmp_dialog": "",
     "rmp_show_password": False,
+    "rmp_queue_tab": "all",
+    "rmp_queue_page": 1,
+    "rmp_queue_sort_applied": False,
+    "rmp_queue_refreshed_at": "",
+    "rmp_queue_dialog": "",
+    "rmp_source_playing": False,
+    "rmp_source_notes": "",
+    "rmp_source_dialog": "",
 }
 
 
@@ -260,6 +268,20 @@ def show_admin() -> None:
 def show_rmp_login() -> None:
     """Open Screen 12. The camera and microphone stay off."""
     st.session_state.view = "rmp"
+    st.session_state.camera_enabled = False
+    st.session_state.mic_enabled = False
+
+
+def show_rmp_queue() -> None:
+    """Open Screen 13. The camera and microphone stay off."""
+    st.session_state.view = "rmp_queue"
+    st.session_state.camera_enabled = False
+    st.session_state.mic_enabled = False
+
+
+def show_rmp_source() -> None:
+    """Open Screen 14. The camera and microphone stay off."""
+    st.session_state.view = "rmp_source"
     st.session_state.camera_enabled = False
     st.session_state.mic_enabled = False
 

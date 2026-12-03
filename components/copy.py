@@ -994,11 +994,127 @@ RMP_LOGIN: dict[str, str] = {
     "rm_short_identity": "Enter a username of at least 3 characters.",
     "rm_missing_password": "Enter a password.",
     "rm_short_password": "Use at least 8 characters for this demonstration password.",
+    "rm_next": "Continue to Screen 13  →",
+    "rm_next_note": "Opens the RMP case triage queue. This visit stays open.",
+}
+
+
+RMP_QUEUE_KEY_CAPABILITIES = (
+    "Key Capabilities: Organizes patient kiosk sessions by urgency level, wait time, "
+    "complaint summary, point-of-care blood flags, and vitals so clinicians can filter "
+    "escalated, pending, or referred cases and open the full case workspace."
+)
+
+RMP_QUEUE: dict[str, str] = {
+    "rq_portal": "CLINICIAN PORTAL • SCREEN 2: CASE TRIAGE & PRIORITY REVIEW QUEUE",
+    "rq_network": "Any Time Clinic (ATC) Health ATM Network",
+    "rq_pill": "3 PRIORITY ESCALATIONS • 18 CASES TOTAL AWAITING TRIAGE",
+    "rq_demo": "DEMO",
+    "rq_clinician": "Dr. Vinod Kumar Pentakota, RMP",
+    "rq_role": "Attending Physician • Hyderabad",
+    "rq_demo_note": "Demonstration queue. These 18 cases are fictional sample records, not a live census.",
+    "rq_tab_all": "All Cases",
+    "rq_tab_priority": "Priority Escalated",
+    "rq_tab_awaiting": "Awaiting Review",
+    "rq_tab_referred": "Referred",
+    "rq_search": "Search Patient ID, complaint, device flags...",
+    "rq_sort_label": "Sort by",
+    "rq_sort_longest": "Wait Time (Longest)",
+    "rq_sort_shortest": "Wait Time (Shortest)",
+    "rq_kiosk_label": "Filter by Kiosk",
+    "rq_kiosk_all": "All Nodes",
+    "rq_refresh": "Refresh Queue (Auto 30s)",
+    "rq_refresh_short": "Refresh Queue",
+    "rq_col_patient": "PATIENT ID & SESSION",
+    "rq_col_complaint": "CHIEF COMPLAINT",
+    "rq_col_flags": "POINT-OF-CARE BLOOD FLAGS",
+    "rq_col_vitals": "VITALS & SOURCE",
+    "rq_col_urgency": "URGENCY",
+    "rq_col_wait": "WAIT TIME",
+    "rq_col_status": "STATUS",
+    "rq_col_action": "ACTION",
+    "rq_empty": "No demonstration cases match this search.",
+    "rq_showing": "Showing {start}–{end} of {total} Cases | {priority} Priority, {awaiting} Awaiting, {referred} Referred",
+    "rq_prev": "‹ Previous",
+    "rq_next": "Next ›",
+    "rq_status": "System Status: All Health ATM Nodes Online • Data Encryption: TLS 1.3 Active • DPDP Act Compliant • DEMO STATUS",
+    "rq_open_review": "OPEN CASE REVIEW →",
+    "rq_open_emergency": "OPEN EMERGENCY REVIEW →",
+    "rq_open_referral": "VIEW REFERRAL CASE →",
+    "rq_dialog_review_title": "Case review",
+    "rq_dialog_emergency_title": "Emergency review",
+    "rq_dialog_referral_title": "Referral case",
+    "rq_dialog_review": "{name} • PATIENT #{case_id}. Screens 14–16 are not built. No case review was opened.",
+    "rq_dialog_emergency": "{name} • PATIENT #{case_id}. Screens 14–16 are not built. No emergency session was opened.",
+    "rq_dialog_referral": "{name} • PATIENT #{case_id}. Screens 14–16 are not built. No referral was opened.",
+    "rq_close": "Close",
+}
+
+
+RMP_SOURCE_KEY_CAPABILITIES = (
+    "Key Capabilities: Exposes verbatim speech-to-text transcripts and audio turn "
+    "timestamps, structured symptom history status tags (Confirmed, Denied, Unknown), "
+    "and side-by-side raw instrument outputs vs. normalized lab & vital values."
+)
+
+RMP_SOURCE: dict[str, str] = {
+    "rs_portal": "CLINICIAN PORTAL",
+    "rs_network": "AI HEALTHCARE INTELLIGENCE • ANY TIME CLINIC HEALTH ATM NETWORK",
+    "rs_clinician": "Dr. Vinod Kumar Pentakota, RMP",
+    "rs_role": "Attending Physician • Hyderabad",
+    "rs_clock": "01 Dec 2026, 21:45 IST",
+    "rs_nav_queue": "Review Queue (14)",
+    "rs_nav_case": "Case Review",
+    "rs_nav_current": "Screen 3: Source History & Provenance",
+    "rs_nav_labs": "Lab Findings & Vitals",
+    "rs_nav_audit": "Audit Trail",
+    "rs_nav_title": "This page",
+    "rs_nav_body": "This demonstration page only draws the source-history workspace. No other clinician tab was opened.",
+    "rs_patient": "PATIENT: Karthik R.  •  Age: 32  •  Male  •  Session ID: ATC-2026-1104  •  Kiosk: Oxygen Homes, Hyderabad  •  Date: 01 Dec 2026 – 21:24 IST  •  Status: Pending RMP Review",
+    "rs_safety": "SAFETY TRIAGE PASSED – NO RED FLAGS",
+    "rs_demo_note": "Demonstration record. The transcript, history tags, and lab figures on this page are fictional sample content, not a patient result.",
+    "rs_left_title": "SOURCE TRANSCRIPT & AUDIO PROVENANCE",
+    "rs_audio_title": "SOURCE AUDIO & SPEECH-TO-TEXT PROVENANCE",
+    "rs_audio_id": "AUDIO RECORDING ID: AUD-2026-1104-01",
+    "rs_play": "Play demonstration",
+    "rs_pause": "Pause demonstration",
+    "rs_position": "Demonstration playback position",
+    "rs_audio_caption": "Captured via Kiosk Mic-01 • Noise Filtered • Verified. No recording is attached.",
+    "rs_verbatim": "Verbatim Transcript",
+    "rs_stt": "STT Confidence: 98.4%",
+    "rs_stt_meta": "(Whisper/Speech Model v2.4) • Language: English (Indian Accent) • Verified by Patient: Yes",
+    "rs_trail_title": "Transcript Provenance Audit Trail",
+    "rs_turn_1": "Turn 1: Recorded • 21:21:05 IST",
+    "rs_turn_2": "Turn 2: Transcribed • 21:21:14 IST",
+    "rs_turn_3": "Turn 3: Confirmed on Touchscreen • 21:22:04 IST",
+    "rs_mid_title": "STRUCTURED SYMPTOM HISTORY (PROVENANCE-MAPPED)",
+    "rs_pathway": "Pathway: Rash & Vitals Screening (v1.2)",
+    "rs_chief": "CHIEF COMPLAINT & SYMPTOMS",
+    "rs_onset": "ONSET & PROGRESSION",
+    "rs_flags": "SYSTEMIC RED FLAGS (TRIAGE)",
+    "rs_pmh": "PAST MEDICAL HISTORY & ALLERGIES",
+    "rs_right_title": "VALIDATED LAB FINDINGS (RAW VS NORMALIZED)",
+    "rs_labs_note": "Connected Health ATM hardware • demonstration figures, not a device reading.",
+    "rs_hash": "Audit Traceability Hash: SHA-256-6C1F8A4E • DEMONSTRATION LABEL",
+    "rs_logged": "Cryptographically Logged",
+    "rs_dpdp": "DPDP Compliant",
+    "rs_preserve": "All raw sensor payloads preserved unaltered beside normalized clinical units.",
+    "rs_photo": "View Original Camera Assessment (Rash Photo)",
+    "rs_notes": "Edit Notes / Annotations",
+    "rs_proceed": "PROCEED TO CLINICAL REVIEW & SIGN",
+    "rs_photo_title": "Original camera assessment",
+    "rs_photo_caption": "Demonstration image — not a patient photograph.",
+    "rs_notes_title": "Notes and annotations",
+    "rs_notes_label": "Demonstration notes",
+    "rs_notes_caption": "Saved only in this browser session. This is not a clinical record.",
+    "rs_proceed_title": "Clinical review and sign",
+    "rs_proceed_body": "Screen 15 is not built. No clinical review was opened and nothing was signed.",
+    "rs_close": "Close",
 }
 
 
 def get_copy(language: str) -> dict[str, str | list[str]]:
-    """Return the sentences for the selected language, plus English Screens 03 through 12."""
+    """Return the sentences for the selected language, plus English Screens 03 through 14."""
     code = language if language in TEXT else "en"
     data: dict[str, str | list[str]] = dict(TEXT[code])
     data.update(CONSENT[code])
@@ -1012,6 +1128,8 @@ def get_copy(language: str) -> dict[str, str | list[str]]:
     data.update(CLINICIAN)
     data.update(ADMIN)
     data.update(RMP_LOGIN)
+    data.update(RMP_QUEUE)
+    data.update(RMP_SOURCE)
     data["help_lines"] = HELP[code]
     data["emergency_lines"] = EMERGENCY[code]
     return data
